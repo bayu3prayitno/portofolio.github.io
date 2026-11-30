@@ -5,6 +5,8 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { DecryptedText, KineticText } from './CyberText';
 import { getAssetPath } from '../utils/assetHelper';
 
+const profileApiUrl = (lang) => `https://triprayitno.freehosting.dev/api/${lang}/profile`;
+
 // Custom Social Icons matching the reference perfectly
 const InstagramIcon = () => (
   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -37,9 +39,35 @@ const LinkedInIcon = () => (
 
 const Home = () => {
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+  const [resumeUrl, setResumeUrl] = useState(null);
+  const [apiSocialLinks, setApiSocialLinks] = useState(null);
+  const [apiConnected, setApiConnected] = useState(false);
   const cardControls = useAnimationControls();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const activeRoles = t?.hero?.roles || heroRoles;
+  const social = apiSocialLinks || socialLinks;
+
+  // Fetch the resume URL and social links from the API, re-fetching when the language changes
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch(profileApiUrl(language))
+      .then((res) => res.json())
+      .then((json) => {
+        if (cancelled || !json?.data) return;
+        setResumeUrl(json.data.resume || null);
+        setApiSocialLinks(json.data.social_links || null);
+        setApiConnected(true);
+      })
+      .catch((err) => {
+        console.error("Failed to load resume URL from API:", err);
+        if (!cancelled) setApiConnected(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [language]);
 
   // Role rotator
   useEffect(() => {
@@ -90,7 +118,7 @@ const Home = () => {
 
   const downloadCV = () => {
     const link = document.createElement('a');
-    link.href = getAssetPath(personalData.resume || '/CV_ATS.pdf');
+    link.href = resumeUrl || getAssetPath(personalData.resume || '/CV_ATS.pdf');
     link.download = 'CV_ATS.pdf';
     link.click();
   };
@@ -198,7 +226,7 @@ const Home = () => {
           {/* Social Links Row */}
           <div className="mt-7 flex items-center gap-3.5 sm:gap-4">
             <a
-              href={socialLinks.instagram || "https://instagram.com"}
+              href={social.instagram || "https://instagram.com"}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -208,7 +236,7 @@ const Home = () => {
             </a>
 
             <a
-              href={socialLinks.whatsapp || "https://wa.me/6285725040030"}
+              href={social.whatsapp || "https://wa.me/6285725040030"}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
@@ -218,7 +246,7 @@ const Home = () => {
             </a>
 
             <a
-              href={socialLinks.github || "https://github.com/bayu3prayitno"}
+              href={social.github || "https://github.com/bayu3prayitno"}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
@@ -228,7 +256,7 @@ const Home = () => {
             </a>
 
             <a
-              href={socialLinks.linkedin || "https://linkedin.com/in/bayu3prayitno"}
+              href={social.linkedin || "https://linkedin.com/in/bayu3prayitno"}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
@@ -238,15 +266,17 @@ const Home = () => {
             </a>
           </div>
 
-          {/* Download CV Action Button */}
-          <div className="mt-8">
-            <button
-              onClick={downloadCV}
-              className="px-7 py-2.5 sm:py-3 rounded-full border border-emerald-500/80 hover:border-emerald-400 bg-transparent hover:bg-emerald-500/15 text-white font-medium text-sm sm:text-base tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(16,185,129,0.2)] hover:shadow-[0_0_25px_rgba(74,222,128,0.35)] cursor-pointer"
-            >
-              {t.hero.cvBtn}
-            </button>
-          </div>
+          {/* Download CV Action Button (hidden while API is loading or unreachable) */}
+          {apiConnected && (
+            <div className="mt-8">
+              <button
+                onClick={downloadCV}
+                className="px-7 py-2.5 sm:py-3 rounded-full border border-emerald-500/80 hover:border-emerald-400 bg-transparent hover:bg-emerald-500/15 text-white font-medium text-sm sm:text-base tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(16,185,129,0.2)] hover:shadow-[0_0_25px_rgba(74,222,128,0.35)] cursor-pointer"
+              >
+                {t.hero.cvBtn}
+              </button>
+            </div>
+          )}
         </motion.div>
 
 

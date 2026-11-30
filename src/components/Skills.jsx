@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "../contexts/LanguageContext";
 import { CyberHeader } from "./CyberText";
 import { techStackList } from "../data/portfolioData";
+
+const skillsApiUrl = (lang) => `https://triprayitno.freehosting.dev/api/${lang}/skills`;
 
 // High-fidelity Tech & Tool SVG Icons
 const TechIcons = {
@@ -145,7 +147,39 @@ const TechIcons = {
 };
 
 const Skills = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const [skills, setSkills] = useState(() =>
+    techStackList.map((item) => ({
+      name: typeof item === "object" ? item.name : item,
+      iconKey: typeof item === "object" ? item.icon || item.name : item,
+      iconUrl: null,
+    }))
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch(skillsApiUrl(language))
+      .then((res) => res.json())
+      .then((json) => {
+        if (cancelled || !Array.isArray(json?.data) || json.data.length === 0) return;
+        setSkills(
+          json.data.map((item) => ({
+            name: item.name,
+            iconKey: item.name,
+            iconUrl: item.icon || null,
+          }))
+        );
+      })
+      .catch((err) => {
+        console.error("Failed to load skills from API:", err);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [language]);
 
   return (
     <section 
@@ -169,14 +203,12 @@ const Skills = () => {
           transition={{ staggerChildren: 0.05 }}
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4"
         >
-          {techStackList.map((item, index) => {
-            const iconKey = typeof item === 'object' ? item.icon || item.name : item;
-            const itemName = typeof item === 'object' ? item.name : item;
-            const Icon = TechIcons[iconKey] || TechIcons.React;
-            
+          {skills.map((item, index) => {
+            const Icon = TechIcons[item.iconKey] || TechIcons.React;
+
             return (
               <motion.div
-                key={itemName}
+                key={`${item.name}-${index}`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -189,12 +221,24 @@ const Skills = () => {
 
                 {/* Tech Icon */}
                 <div className="w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                  <Icon />
+                  {item.iconUrl ? (
+                    <img
+                      src={item.iconUrl}
+                      alt={item.name}
+                      className="w-10 h-10 object-contain"
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.style.display = "none";
+                      }}
+                    />
+                  ) : (
+                    <Icon />
+                  )}
                 </div>
 
                 {/* Label */}
                 <span className="text-xs sm:text-sm font-medium text-gray-300 group-hover:text-white transition-colors duration-200 text-center tracking-tight truncate w-full">
-                  {itemName}
+                  {item.name}
                 </span>
               </motion.div>
             );

@@ -1,26 +1,63 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Trophy, BookOpen, Users, Calendar, Award, ExternalLink, X, FileText } from 'lucide-react';
+import { Award, Users, FileText, ExternalLink, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { activities } from '../data/portfolioData';
 import { useLanguage } from '../contexts/LanguageContext';
 import { CyberHeader } from './CyberText';
+import CertificateThumbnail from './CertificateThumbnail';
 import { getAssetPath } from '../utils/assetHelper';
 
-const Activities = () => {
-  const [filter, setFilter] = useState('all');
-  const [selectedActivityId, setSelectedActivityId] = useState(null);
-  const { t } = useLanguage();
+const ACTIVITY_TABS = ['sertifikasi', 'kegiatan', 'publikasi'];
+const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80";
+const CATEGORY_ICONS = { sertifikasi: Award, kegiatan: Users, publikasi: FileText };
 
-  const displayActivities = activities.map((act, idx) => {
-    const trans = t.activities.items?.find((item) => item.id === act.id) || t.activities.items?.[idx];
-    return {
-      ...act,
-      title: trans?.title || act.title,
-      type: trans?.type || act.type,
-      description: trans?.description || act.description,
+const experiencesApiUrl = (lang) => `https://triprayitno.freehosting.dev/api/${lang}/experiences`;
+
+const normalizeCategory = (label) => {
+  const value = (label || '').toLowerCase();
+  if (value.includes('sertif') || value.includes('certif')) return 'sertifikasi';
+  if (value.includes('publik') || value.includes('jurnal') || value.includes('journal')) return 'publikasi';
+  if (value.includes('kegiatan') || value.includes('activit')) return 'kegiatan';
+  return null;
+};
+
+const Activities = () => {
+  const [activeTab, setActiveTab] = useState(ACTIVITY_TABS[0]);
+  const [selectedActivityId, setSelectedActivityId] = useState(null);
+  const [apiActivities, setApiActivities] = useState([]);
+  const { t, language } = useLanguage();
+
+  // Fetch activities/experiences from the API, re-fetching when the language changes
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch(experiencesApiUrl(language))
+      .then((res) => res.json())
+      .then((json) => {
+        if (cancelled) return;
+        setApiActivities(json?.data || []);
+      })
+      .catch((err) => {
+        console.error("Failed to load activities from API:", err);
+        if (!cancelled) setApiActivities([]);
+      });
+
+    return () => {
+      cancelled = true;
     };
-  });
+  }, [language]);
+
+  const displayActivities = apiActivities.map((act) => ({
+    id: act.id,
+    title: act.title,
+    description: act.description,
+    date: act.year,
+    image: act.photo || FALLBACK_IMAGE,
+    hasPhoto: Boolean(act.photo),
+    certificate: act.certificate_link || act.certificate_file || act.publication_link || null,
+    categoryLabel: act.category,
+    tabCategory: normalizeCategory(act.category),
+  }));
 
   const activeActivity = displayActivities.find((a) => a.id === selectedActivityId);
 
@@ -36,31 +73,9 @@ const Activities = () => {
     };
   }, [activeActivity]);
 
-  const activityTypes = ['all', ...new Set(activities.map(activity => activity.type))];
-  
-  const filteredActivities = filter === 'all' 
-    ? displayActivities 
-    : displayActivities.filter(activity => {
-        const orig = activities.find(a => a.id === activity.id);
-        return orig?.type === filter || activity.type.toLowerCase() === filter.toLowerCase();
-      });
+  const filteredActivities = displayActivities.filter((activity) => activity.tabCategory === activeTab);
 
-  const getTypeIcon = (type) => {
-    switch (type.toLowerCase()) {
-      case 'competition':
-        return Trophy;
-      case 'training':
-        return BookOpen;
-      case 'organization':
-      case 'organisasi':
-        return Users;
-      case 'voulenteer':
-      case 'volunteer':
-        return Award;
-      default:
-        return FileText;
-    }
-  };
+  const getTypeIcon = (tabCategory) => CATEGORY_ICONS[tabCategory] || FileText;
 
   return (
     <section 
@@ -77,27 +92,32 @@ const Activities = () => {
           triggerKey={`${t.activities.titlePrefix}-${t.activities.titleHighlight}`}
         />
 
-        {/* Filter Pills */}
+        {/* Category Tabs */}
         <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
-          {activityTypes.map((type) => {
-            const filterLabel = t.activities.filters[type.toLowerCase()] || type.toUpperCase();
+          {ACTIVITY_TABS.map((tab) => {
+            const tabLabel = t.activities.tabs?.[tab] || tab.toUpperCase();
             return (
               <button
-                key={type}
-                onClick={() => setFilter(type)}
+                key={tab}
+                onClick={() => setActiveTab(tab)}
                 className={`px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
-                  filter === type
+                  activeTab === tab
                     ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-[0_0_15px_rgba(74,222,128,0.2)]'
                     : 'bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white border border-white/10'
                 }`}
               >
-                {filterLabel}
+                {tabLabel}
               </button>
             );
           })}
         </div>
 
         {/* Activities Grid */}
+        {filteredActivities.length === 0 ? (
+          <p className="text-center text-sm text-gray-500 py-12">
+            {t.activities.emptyState}
+          </p>
+        ) : (
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -106,7 +126,7 @@ const Activities = () => {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
         >
           {filteredActivities.map((activity, index) => {
-            const Icon = getTypeIcon(activity.type);
+            const Icon = getTypeIcon(activity.tabCategory);
             return (
               <motion.div
                 key={activity.id || index}
@@ -120,19 +140,28 @@ const Activities = () => {
               >
                 {/* Image Window */}
                 <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-black/60 mb-3">
-                  <img
-                    src={getAssetPath(activity.image)}
-                    alt={activity.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80";
-                    }}
-                  />
-                  {/* Type Badge */}
+                  {activity.tabCategory === 'sertifikasi' && !activity.hasPhoto && activity.certificate ? (
+                    <CertificateThumbnail
+                      src={activity.certificate}
+                      alt={activity.title}
+                      fallbackSrc={FALLBACK_IMAGE}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <img
+                      src={getAssetPath(activity.image)}
+                      alt={activity.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = FALLBACK_IMAGE;
+                      }}
+                    />
+                  )}
+                  {/* Category Badge */}
                   <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/70 border border-white/20 text-emerald-400 text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">
-                    {activity.type}
+                    {activity.categoryLabel}
                   </div>
                   {/* Date Badge */}
                   <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-black/70 border border-white/20 text-gray-300 text-[10px] font-mono backdrop-blur-sm">
@@ -156,6 +185,7 @@ const Activities = () => {
             );
           })}
         </motion.div>
+        )}
 
       </div>
 
@@ -181,7 +211,7 @@ const Activities = () => {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                      {activeActivity.type} • {activeActivity.date}
+                      {activeActivity.categoryLabel} • {activeActivity.date}
                     </span>
                     <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mt-1">
                       {activeActivity.title}
@@ -197,11 +227,20 @@ const Activities = () => {
                 </div>
 
                 <div className="w-full aspect-[16/10] rounded-xl overflow-hidden bg-black/80">
-                  <img
-                    src={getAssetPath(activeActivity.image)}
-                    alt={activeActivity.title}
-                    className="w-full h-full object-cover"
-                  />
+                  {activeActivity.tabCategory === 'sertifikasi' && !activeActivity.hasPhoto && activeActivity.certificate ? (
+                    <CertificateThumbnail
+                      src={activeActivity.certificate}
+                      alt={activeActivity.title}
+                      fallbackSrc={FALLBACK_IMAGE}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <img
+                      src={getAssetPath(activeActivity.image)}
+                      alt={activeActivity.title}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
                 </div>
 
                 <p className="text-sm text-gray-300 leading-relaxed">

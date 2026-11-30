@@ -1,13 +1,89 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { personalData, socialLinks, education } from "../data/portfolioData";
 import { useLanguage } from "../contexts/LanguageContext";
 import { DecryptedText, KineticText } from "./CyberText";
 import { getAssetPath } from "../utils/assetHelper";
 
+const profileApiUrl = (lang) => `https://triprayitno.freehosting.dev/api/${lang}/profile`;
+const projectsApiUrl = (lang) => `https://triprayitno.freehosting.dev/api/${lang}/projects`;
+const skillsApiUrl = (lang) => `https://triprayitno.freehosting.dev/api/${lang}/skills`;
+
 const Profile = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const primaryEdu = education?.[0] || { gpa: "3.82" };
+
+  const [profile, setProfile] = useState({
+    name: personalData.name,
+    title: t.hero.title,
+    bio: t.about.bio,
+    photo: null,
+    gpa: primaryEdu?.gpa || "0",
+    totalProjects: "0",
+    totalTechnologies: "0",
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch(profileApiUrl(language))
+      .then((res) => res.json())
+      .then((json) => {
+        if (cancelled || !json?.data) return;
+        const data = json.data;
+        setProfile((prev) => ({
+          ...prev,
+          name: data.name || personalData.name,
+          title: data.title || t.hero.title,
+          bio: data.about || t.about.bio,
+          photo: data.photo || null,
+          gpa: data.gpa || primaryEdu?.gpa || "0",
+        }));
+      })
+      .catch((err) => {
+        console.error("Failed to load profile from API:", err);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [language]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch(projectsApiUrl(language))
+      .then((res) => res.json())
+      .then((json) => {
+        if (cancelled || !Array.isArray(json?.data)) return;
+        setProfile((prev) => ({ ...prev, totalProjects: json.data.length }));
+      })
+      .catch((err) => {
+        console.error("Failed to load projects count from API:", err);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [language]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch(skillsApiUrl(language))
+      .then((res) => res.json())
+      .then((json) => {
+        if (cancelled || !Array.isArray(json?.data)) return;
+        setProfile((prev) => ({ ...prev, totalTechnologies: json.data.length }));
+      })
+      .catch((err) => {
+        console.error("Failed to load skills count from API:", err);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [language]);
 
   const scrollTo = (id) => {
     const element = document.getElementById(id);
@@ -43,8 +119,8 @@ const Profile = () => {
                 {/* Full Background Image */}
                 <div className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-[#0a0d0c]">
                   <img
-                    src={getAssetPath("/assets/profile/foto1.webp")}
-                    alt={personalData.name}
+                    src={profile.photo || getAssetPath("/assets/profile/foto1.webp")}
+                    alt={profile.name}
                     className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     onError={(e) => {
                       e.target.onerror = null;
@@ -62,10 +138,10 @@ const Profile = () => {
                 {/* Overlaid Card Header (Name & Title) */}
                 <div className="relative z-10 text-center space-y-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
                   <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                    {personalData.name.split(' ').slice(0, 2).join(' ')} {personalData.name.split(' ')[2] ? personalData.name.split(' ')[2][0] + '.' : ''}
+                    {profile.name}
                   </h3>
                   <p className="text-xs sm:text-sm font-medium text-gray-200">
-                    {t.hero.title}
+                    {profile.title}
                   </p>
                 </div>
 
@@ -74,9 +150,9 @@ const Profile = () => {
                   <div className="flex items-center space-x-2.5">
                     {/* Small User Avatar */}
                     <div className="w-8 h-8 rounded-full overflow-hidden border border-white/30 bg-gray-800 flex-shrink-0 shadow-sm">
-                      <img 
-                        src={getAssetPath("/assets/profile/foto1.webp")} 
-                        alt="Avatar" 
+                      <img
+                        src={profile.photo || getAssetPath("/assets/profile/foto1.webp")}
+                        alt="Avatar"
                         className="w-full h-full object-cover"
                         onError={(e) => {
                           e.target.onerror = null;
@@ -128,14 +204,14 @@ const Profile = () => {
               <div className="overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.div
-                    key={`about-bio-${t.about.bio.slice(0, 20)}`}
+                    key={`about-bio-${profile.bio.slice(0, 20)}`}
                     initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     exit={{ opacity: 0, y: -15, filter: "blur(6px)" }}
                     transition={{ duration: 0.45, ease: "easeOut", delay: 0.05 }}
                     className="text-gray-300 text-sm sm:text-base leading-relaxed font-normal"
                   >
-                    <KineticText text={t.about.bio} />
+                    <KineticText text={profile.bio} />
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -146,7 +222,7 @@ const Profile = () => {
                 {/* Stat 1: GPA */}
                 <div className="space-y-1">
                   <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#4ade80] tracking-tight">
-                    {primaryEdu?.gpa || "3.82"}
+                    {profile.gpa}
                   </div>
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -165,7 +241,7 @@ const Profile = () => {
                 {/* Stat 2: Projects */}
                 <div className="space-y-1">
                   <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#4ade80] tracking-tight">
-                    10+
+                    {profile.totalProjects}
                   </div>
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -184,7 +260,7 @@ const Profile = () => {
                 {/* Stat 3: Tech Domains */}
                 <div className="space-y-1">
                   <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#4ade80] tracking-tight">
-                    5+
+                    {profile.totalTechnologies}
                   </div>
                   <AnimatePresence mode="wait">
                     <motion.div

@@ -7,20 +7,59 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { CyberHeader } from "./CyberText";
 import { getAssetPath } from "../utils/assetHelper";
 
+const projectsApiUrl = (lang) => `https://triprayitno.freehosting.dev/api/${lang}/projects`;
+
+// API images are absolute URLs; static/fallback images are local asset paths.
+const resolveProjectImage = (image) =>
+  image && image.startsWith("http") ? image : getAssetPath(image);
+
 const Projects = () => {
   const [selectedProjectId, setSelectedProjectId] = useState(null);
-  const { t } = useLanguage();
+  const [apiProjects, setApiProjects] = useState(null);
+  const { t, language } = useLanguage();
 
-  const displayProjects = projects.map((proj, idx) => {
-    const trans = t.projects.items?.find((item) => item.id === proj.id) || t.projects.items?.[idx];
-    return {
-      ...proj,
-      title: trans?.title || proj.title,
-      category: trans?.category || proj.category,
-      description: trans?.description || proj.description,
-      techText: trans?.techText || proj.techText,
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch(projectsApiUrl(language))
+      .then((res) => res.json())
+      .then((json) => {
+        if (cancelled || !Array.isArray(json?.data) || json.data.length === 0) return;
+        setApiProjects(
+          json.data.map((item) => ({
+            id: item.id,
+            title: item.title,
+            category: Array.isArray(item.category) ? item.category.join(", ") : item.category,
+            description: item.description,
+            techText: Array.isArray(item.tech_stack) ? item.tech_stack.join(", ") : item.tech_stack,
+            technologies: item.tech_stack || [],
+            image: item.image,
+            github: item.github || null,
+            liveDemo: item.live_demo || null,
+          }))
+        );
+      })
+      .catch((err) => {
+        console.error("Failed to load projects from API:", err);
+      });
+
+    return () => {
+      cancelled = true;
     };
-  });
+  }, [language]);
+
+  const displayProjects =
+    apiProjects ||
+    projects.map((proj, idx) => {
+      const trans = t.projects.items?.find((item) => item.id === proj.id) || t.projects.items?.[idx];
+      return {
+        ...proj,
+        title: trans?.title || proj.title,
+        category: trans?.category || proj.category,
+        description: trans?.description || proj.description,
+        techText: trans?.techText || proj.techText,
+      };
+    });
 
   const activeProject = displayProjects.find((p) => p.id === selectedProjectId);
 
@@ -73,7 +112,7 @@ const Projects = () => {
               {/* Project Image Window */}
               <div className="relative w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-black/90 mb-2">
                 <img
-                  src={getAssetPath(project.image)}
+                  src={resolveProjectImage(project.image)}
                   alt={project.title}
                   loading="lazy"
                   className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-105 transition-all duration-500"
@@ -130,7 +169,7 @@ const Projects = () => {
                 {/* Modal Header Image */}
                 <div className="relative w-full aspect-[16/9] bg-black overflow-hidden flex-shrink-0">
                   <img
-                    src={getAssetPath(activeProject.image)}
+                    src={resolveProjectImage(activeProject.image)}
                     alt={activeProject.title}
                     className="w-full h-full object-cover"
                   />
