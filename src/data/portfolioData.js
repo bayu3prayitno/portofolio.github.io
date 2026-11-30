@@ -3,7 +3,7 @@
  * STATIC DATABASE ADAPTER (src/data/portfolioData.js)
  * ==============================================================================
  * Seluruh data mentah tersimpan dalam format Database Statis JSON:
- * 👉 `src/data/db.json`
+ * ÃƒÂ°Ã…Â¸Ã¢â‚¬ËœÃ¢â‚¬Â° `src/data/db.json`
  *
  * File ini mengimpor `db.json` dan menyediakannya secara modular ke komponen React.
  * Untuk menambah/mengedit data, cukup ubah file `src/data/db.json`!
@@ -90,6 +90,9 @@ const buildTranslation = (lang) => {
     education: ui.education,
     projects: {
       ...ui.projects,
+      detail: lang === 'id'
+        ? { back: 'Kembali ke daftar proyek', loading: 'Memuat proyekÃ¢â‚¬Â¦', missing: 'Proyek tidak tersedia', preview: 'Pratinjau proyek', previous: 'Gambar sebelumnya', next: 'Gambar berikutnya', pause: 'Jeda carousel', play: 'Putar carousel', technologies: 'Teknologi', previewUnavailable: 'Pratinjau gambar tidak tersedia' }
+        : { back: 'Back to projects', loading: 'Loading projectÃ¢â‚¬Â¦', missing: 'Project unavailable', preview: 'Project previews', previous: 'Previous image', next: 'Next image', pause: 'Pause carousel', play: 'Play carousel', technologies: 'Technologies', previewUnavailable: 'Image preview unavailable' },
       items: (db.projects || []).map(p => ({
         id: p.id,
         title: typeof p.title === 'object' ? p.title[lang] || p.title.id : p.title,

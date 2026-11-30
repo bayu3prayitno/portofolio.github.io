@@ -1,4 +1,3 @@
-import React from 'react';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { LanguageProvider } from './contexts/LanguageContext';
 import Navigation from './components/Navigation';
@@ -6,10 +5,14 @@ import Home from './components/Home';
 import Profile from './components/Profile';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import ProjectDetail from './components/ProjectDetail';
+import { getProjectRoute } from './utils/projectRoute';
 import Activities from './components/Activities';
 import Contact from './components/Contact';
 
 function App() {
+  const isProjectDetail = getProjectRoute() !== null;
+
   return (
     <ThemeProvider>
       <LanguageProvider>
@@ -65,15 +68,23 @@ function App() {
           </svg>
         </div>
 
-        <Navigation />
-        <main className="relative z-10">
-          <Home />
-          <Profile />
-          <Skills />
-          <Projects />
-          <Activities />
-          <Contact />
-        </main>
+        {!isProjectDetail ? (
+          <>
+            <Navigation />
+            <main className="relative z-10">
+              <Home />
+              <Profile />
+              <Skills />
+              <Projects />
+              <Activities />
+              <Contact />
+            </main>
+          </>
+        ) : (
+          <main className="relative z-10">
+            <ProjectDetail />
+          </main>
+        )}
         </div>
       </LanguageProvider>
     </ThemeProvider>
