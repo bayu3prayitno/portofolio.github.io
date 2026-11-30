@@ -1,15 +1,12 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "../contexts/LanguageContext";
 import { CyberHeader } from "./CyberText";
-import { useProjects } from "../utils/useProjects";
 import { getAssetPath } from "../utils/assetHelper";
-
 import { projectSlug } from "../utils/projectRoute";
 
 const Projects = () => {
   const { t } = useLanguage();
-  const { remoteProjects, localProjects } = useProjects();
-  const displayProjects = remoteProjects.length ? remoteProjects : localProjects;
+  const displayProjects = t.projects.items;
 
   return (
     <section 

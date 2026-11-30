@@ -2,15 +2,13 @@
  * ==============================================================================
  * STATIC DATABASE ADAPTER (src/data/portfolioData.js)
  * ==============================================================================
- * Seluruh data mentah tersimpan dalam format Database Statis JSON:
- * ÃƒÂ°Ã…Â¸Ã¢â‚¬ËœÃ¢â‚¬Â° `src/data/db.json`
- *
- * File ini mengimpor `db.json` dan menyediakannya secara modular ke komponen React.
- * Untuk menambah/mengedit data, cukup ubah file `src/data/db.json`!
+ * Data proyek dikelola di src/data/projectData.js.
+ * Data lainnya diambil dari src/data/db.json.
  * ==============================================================================
  */
 
 import db from './db.json';
+import { projects } from './projectData';
 
 // 1. BIODATA & KONTAK UTAMA
 export const personalData = {
@@ -43,14 +41,6 @@ export const skills = {
 // 5. RIWAYAT PENDIDIKAN
 export const educationList = db.education || [];
 export const education = educationList;
-
-// 6. PROYEK / PORTOFOLIO (Default ID fallback)
-export const projects = (db.projects || []).map(proj => ({
-  ...proj,
-  title: typeof proj.title === 'object' ? proj.title.id || proj.title.en : proj.title,
-  category: typeof proj.category === 'object' ? proj.category.id || proj.category.en : proj.category,
-  description: typeof proj.description === 'object' ? proj.description.id || proj.description.en : proj.description,
-}));
 
 // 7. KEGIATAN & SERTIFIKAT (Default ID fallback)
 export const activities = (db.activities || []).map(act => ({
@@ -91,10 +81,10 @@ const buildTranslation = (lang) => {
     projects: {
       ...ui.projects,
       detail: lang === 'id'
-        ? { back: 'Kembali ke daftar proyek', loading: 'Memuat proyekÃ¢â‚¬Â¦', missing: 'Proyek tidak tersedia', preview: 'Pratinjau proyek', previous: 'Gambar sebelumnya', next: 'Gambar berikutnya', pause: 'Jeda carousel', play: 'Putar carousel', technologies: 'Teknologi', previewUnavailable: 'Pratinjau gambar tidak tersedia' }
-        : { back: 'Back to projects', loading: 'Loading projectÃ¢â‚¬Â¦', missing: 'Project unavailable', preview: 'Project previews', previous: 'Previous image', next: 'Next image', pause: 'Pause carousel', play: 'Play carousel', technologies: 'Technologies', previewUnavailable: 'Image preview unavailable' },
-      items: (db.projects || []).map(p => ({
-        id: p.id,
+        ? { back: 'Kembali ke daftar proyek', missing: 'Proyek tidak tersedia', preview: 'Pratinjau proyek', previous: 'Gambar sebelumnya', next: 'Gambar berikutnya', pause: 'Jeda carousel', play: 'Putar carousel', technologies: 'Teknologi', previewUnavailable: 'Pratinjau gambar tidak tersedia' }
+        : { back: 'Back to projects', missing: 'Project unavailable', preview: 'Project previews', previous: 'Previous image', next: 'Next image', pause: 'Pause carousel', play: 'Play carousel', technologies: 'Technologies', previewUnavailable: 'Image preview unavailable' },
+      items: projects.map(p => ({
+        ...p,
         title: typeof p.title === 'object' ? p.title[lang] || p.title.id : p.title,
         category: typeof p.category === 'object' ? p.category[lang] || p.category.id : p.category,
         description: typeof p.description === 'object' ? p.description[lang] || p.description.id : p.description,

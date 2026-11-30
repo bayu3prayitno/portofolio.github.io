@@ -1,40 +1,29 @@
 import { useEffect } from "react";
 import { ArrowLeft, ExternalLink, Github, Globe } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
-import { useProjects, useRemoteProjects } from "../utils/useProjects";
 import { getProjectRoute, projectSlug } from "../utils/projectRoute";
 import { translations } from "../data/translations";
 import { getAssetPath } from "../utils/assetHelper";
 import ProjectCarousel from "./ProjectCarousel";
 
 export default function ProjectDetail() {
-  const { id, slug, source } = getProjectRoute();
+  const { id, slug } = getProjectRoute();
   const { t, language, toggleLanguage } = useLanguage();
-  const { localProjects, remoteProjects, loading } = useProjects();
   const otherLanguage = language === "id" ? "en" : "id";
   const matchesRoute = (project) => id != null
     ? String(project.id) === id
     : projectSlug(project.title) === slug;
 
-  const remoteProject = remoteProjects.find(matchesRoute);
-  const otherLocalProject = translations[otherLanguage].projects.items.find(matchesRoute);
-  const localProject = localProjects.find(matchesRoute)
-    ?? localProjects.find((project) => project.id === otherLocalProject?.id);
-  const other = useRemoteProjects(otherLanguage, Boolean(slug) && !loading && !remoteProject && !localProject);
-  const otherRemoteProject = other.remoteProjects.find(matchesRoute);
-  const translatedRemoteProject = otherRemoteProject
-    && (remoteProjects.find((project) => String(project.id) === String(otherRemoteProject.id)) ?? otherRemoteProject);
-  const project = source === "local" ? localProject
-    : source === "api" ? remoteProject
-      : remoteProject ?? translatedRemoteProject ?? localProject;
-  const pending = !project && source !== "local" && (loading || other.loading);
+  const otherProject = translations[otherLanguage].projects.items.find(matchesRoute);
+  const project = t.projects.items.find(matchesRoute)
+    ?? t.projects.items.find((item) => item.id === otherProject?.id);
   const labels = t.projects.detail;
 
   const images = project ? [project.image, ...(project.gallery ?? [])]
     .filter((image) => typeof image === "string" && image.trim())
     .map((image) => getAssetPath(image.trim())) : [];
   const slides = [...new Set(images)].map((image) => ({ image, title: project.title }));
-  const pageTitle = project?.title ?? (pending ? labels.loading : labels.missing);
+  const pageTitle = project?.title ?? labels.missing;
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -58,7 +47,7 @@ export default function ProjectDetail() {
           </button>
         </nav>
 
-        <article aria-busy={pending} className="px-5 pb-8 pt-4 sm:px-9 sm:pb-12 lg:px-12">
+        <article className="px-5 pb-8 pt-4 sm:px-9 sm:pb-12 lg:px-12">
           <div className={slides.length ? "grid items-center gap-5 lg:min-h-[65vh] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.45fr)] lg:gap-8" : "max-w-3xl py-12"}>
             <header className="relative z-10 min-w-0 lg:py-10">
               {project?.category && <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">{project.category}</p>}

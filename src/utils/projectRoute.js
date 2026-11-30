@@ -1,4 +1,4 @@
-﻿export function projectSlug(title = "") {
+export function projectSlug(title = "") {
   return title
     .normalize("NFKD")
     .replace(/\p{Mark}/gu, "")
@@ -19,5 +19,5 @@ export function getProjectRoute() {
       return { slug: "" };
     }
   }
-  return query.has("project") ? { id: query.get("project"), source: query.get("source") } : null;
+  return query.has("project") ? { id: query.get("project") } : null;
 }
