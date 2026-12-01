@@ -91,9 +91,12 @@ export default function ProjectCarousel({ slides, labels }) {
                 </div>
               ) : (
                 <img
-                  src={slide.image}
                   alt={slide.title}
                   draggable={false}
+                  decoding="async"
+                  // eslint-disable-next-line react/no-unknown-property -- React 18 needs the lowercase attribute.
+                  fetchpriority={position === 1 ? "high" : "low"}
+                  src={slide.image}
                   className="h-full w-full select-none object-contain"
                   onError={() => setFailedImages((images) => [...images, slide.image])}
                 />

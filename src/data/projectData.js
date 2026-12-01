@@ -17,9 +17,9 @@ export const projects = [
     technologies: ["Laravel", "Blade", "Tailwind CSS", "MySQL"],
     image: "/assets/Projects/landing_page/thumbnel.webp",
     gallery: [
-      "/assets/Projects/landing_page/3.png",
-      "/assets/Projects/landing_page/4.png",
-      "/assets/Projects/landing_page/5.png",
+      "/assets/Projects/landing_page/3.webp",
+      "/assets/Projects/landing_page/4.webp",
+      "/assets/Projects/landing_page/5.webp",
     ],
     liveDemo: "https://polines.ac.id",
     featured: true,
