@@ -112,8 +112,8 @@ export default function ProjectCarousel({ slides, labels }) {
             <ArrowLeft size={18} aria-hidden="true" />
           </button>
           <div className="min-w-0 text-center" aria-live={autoplay && !hovered ? "off" : "polite"}>
-            <p className="truncate text-sm font-medium text-gray-200">{current.title}</p>
-            <p className="mt-1 text-xs tabular-nums text-gray-400">{index + 1} / {count}</p>
+            <p className="heading-text truncate text-sm font-medium text-gray-200">{current.title}</p>
+            <p className="metadata-text mt-1 text-xs tabular-nums text-gray-400">{index + 1} / {count}</p>
           </div>
           <div className="flex gap-2">
             <button

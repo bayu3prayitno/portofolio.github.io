@@ -38,8 +38,8 @@ export default function LocationTile() {
   return (
     <>
       <div className="relative z-10">
-        <p className="text-sm font-semibold text-white">{personalData.location}</p>
-        <p className="mt-0.5 text-xs tabular-nums text-neutral-400">{formatTime(language)} WIB, GMT+7</p>
+        <p className="heading-text text-sm text-white">{personalData.location}</p>
+        <p className="metadata-text mt-0.5 text-xs tabular-nums text-neutral-400">{formatTime(language)} WIB, GMT+7</p>
       </div>
       <svg aria-hidden="true" viewBox="-1 -1 50 16" className="location-map">
         <path d={dots} stroke="rgba(255,255,255,0.24)" strokeWidth="0.55" strokeLinecap="round" />

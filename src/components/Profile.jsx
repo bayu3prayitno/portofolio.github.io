@@ -137,10 +137,10 @@ const Profile = () => {
 
                 {/* Overlaid Card Header (Name & Title) */}
                 <div className="relative z-10 text-center space-y-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                  <h3 className="display-title text-xl sm:text-2xl">
                     {profile.name}
                   </h3>
-                  <p className="text-xs sm:text-sm font-medium text-gray-200">
+                  <p className="metadata-text text-xs sm:text-sm text-gray-200">
                     {profile.title}
                   </p>
                 </div>
@@ -162,12 +162,12 @@ const Profile = () => {
                     </div>
                     {/* Username & Status */}
                     <div className="text-left">
-                      <p className="text-xs font-bold text-white leading-tight">
+                      <p className="metadata-text text-xs text-white leading-tight">
                         @{socialLinks.github ? socialLinks.github.split('/').pop() : 'bayu3prayitno'}
                       </p>
                       <div className="flex items-center space-x-1.5 mt-0.5">
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_rgba(74,222,128,0.9)]" />
-                        <span className="text-[10px] font-semibold text-emerald-400 uppercase tracking-wider">{t.about.onlineStatus}</span>
+                        <span className="metadata-text text-[10px] text-emerald-400 uppercase">{t.about.onlineStatus}</span>
                       </div>
                     </div>
                   </div>
@@ -175,7 +175,7 @@ const Profile = () => {
                   {/* Compact Contact Me Button */}
                   <button
                     onClick={() => scrollTo('contact')}
-                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-emerald-500/25 text-white hover:text-emerald-300 border border-white/20 hover:border-emerald-500/50 text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer shadow-sm"
+                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-emerald-500/25 text-white hover:text-emerald-300 border border-white/20 hover:border-emerald-500/50 heading-text text-xs transition-all duration-200 cursor-pointer shadow-sm"
                   >
                     {t.about.contactMe}
                   </button>
@@ -190,7 +190,7 @@ const Profile = () => {
               
               {/* Heading */}
               <div className="overflow-hidden">
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+                <h2 className="heading-text text-3xl sm:text-4xl lg:text-5xl text-white">
                   <DecryptedText
                     text={t.nav.profile}
                     triggerKey={t.nav.profile}
@@ -221,7 +221,7 @@ const Profile = () => {
                 
                 {/* Stat 1: GPA */}
                 <div className="space-y-1">
-                  <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#4ade80] tracking-tight">
+                  <div className="metadata-text text-2xl sm:text-3xl lg:text-4xl text-[#4ade80]">
                     {profile.gpa}
                   </div>
                   <AnimatePresence mode="wait">
@@ -231,7 +231,7 @@ const Profile = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.3 }}
-                      className="text-[10px] sm:text-xs font-semibold uppercase text-gray-400 tracking-wider"
+                      className="metadata-text text-[10px] sm:text-xs uppercase text-gray-400"
                     >
                       {t.about.stats.gpa}
                     </motion.div>
@@ -240,7 +240,7 @@ const Profile = () => {
 
                 {/* Stat 2: Projects */}
                 <div className="space-y-1">
-                  <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#4ade80] tracking-tight">
+                  <div className="metadata-text text-2xl sm:text-3xl lg:text-4xl text-[#4ade80]">
                     {profile.totalProjects}
                   </div>
                   <AnimatePresence mode="wait">
@@ -250,7 +250,7 @@ const Profile = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.3 }}
-                      className="text-[10px] sm:text-xs font-semibold uppercase text-gray-400 tracking-wider"
+                      className="metadata-text text-[10px] sm:text-xs uppercase text-gray-400"
                     >
                       {t.about.stats.projects}
                     </motion.div>
@@ -259,7 +259,7 @@ const Profile = () => {
 
                 {/* Stat 3: Tech Domains */}
                 <div className="space-y-1">
-                  <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#4ade80] tracking-tight">
+                  <div className="metadata-text text-2xl sm:text-3xl lg:text-4xl text-[#4ade80]">
                     {profile.totalTechnologies}
                   </div>
                   <AnimatePresence mode="wait">
@@ -269,7 +269,7 @@ const Profile = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.3 }}
-                      className="text-[10px] sm:text-xs font-semibold uppercase text-gray-400 tracking-wider"
+                      className="metadata-text text-[10px] sm:text-xs uppercase text-gray-400"
                     >
                       {t.about.stats.domains}
                     </motion.div>
@@ -282,7 +282,7 @@ const Profile = () => {
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <button
                   onClick={() => scrollTo('projects')}
-                  className="px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#4ade80] hover:bg-[#3ec974] text-[#050607] font-bold text-sm sm:text-base tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_18px_rgba(74,222,128,0.4)] cursor-pointer"
+                  className="px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#4ade80] hover:bg-[#3ec974] text-[#050607] heading-text text-sm sm:text-base transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_18px_rgba(74,222,128,0.4)] cursor-pointer"
                 >
                   <AnimatePresence mode="wait">
                     <motion.span
@@ -299,7 +299,7 @@ const Profile = () => {
 
                 <button
                   onClick={() => scrollTo('contact')}
-                  className="px-6 sm:px-7 py-2.5 sm:py-3 rounded-full border border-white/20 hover:border-emerald-400 bg-transparent hover:bg-white/5 text-white hover:text-emerald-400 font-semibold text-sm sm:text-base tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+                  className="px-6 sm:px-7 py-2.5 sm:py-3 rounded-full border border-white/20 hover:border-emerald-400 bg-transparent hover:bg-white/5 text-white hover:text-emerald-400 heading-text text-sm sm:text-base transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   <AnimatePresence mode="wait">
                     <motion.span

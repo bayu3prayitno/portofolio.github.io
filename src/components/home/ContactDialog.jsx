@@ -25,7 +25,7 @@ export default function ContactDialog({ social, onClose }) {
 
   return (
     <Dialog title={`${t.contact.titlePrefix} ${t.contact.titleHighlight}`} closeLabel={t.home.close} onClose={onClose}>
-      <p className="text-sm leading-6 text-neutral-400">{t.contact.subtitle}</p>
+      <p className="text-sm leading-relaxed text-neutral-400">{t.contact.subtitle}</p>
 
       <form onSubmit={sendToWhatsApp} className="mt-5 grid gap-3 sm:grid-cols-2">
         <input name="name" required autoComplete="name" aria-label={t.contact.placeholderName} placeholder={t.contact.placeholderName} className={fieldClass} />

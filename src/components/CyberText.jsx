@@ -164,7 +164,7 @@ export const CyberHeader = ({
           {/* Subtle Cyber scanline background aura */}
           <div className="absolute -inset-x-8 -inset-y-3 bg-gradient-to-r from-transparent via-emerald-500/10 to-transparent blur-xl pointer-events-none opacity-60" />
 
-          <h2 className="relative text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+          <h2 className="heading-text relative text-3xl sm:text-4xl lg:text-5xl text-white">
             {titlePrefix && <span className="mr-2">{titlePrefix}</span>}
             {titleHighlight && (
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4ade80] via-[#86efac] to-[#22c55e] drop-shadow-[0_0_20px_rgba(74,222,128,0.4)]">

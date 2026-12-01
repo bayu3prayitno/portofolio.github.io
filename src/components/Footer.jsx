@@ -40,7 +40,7 @@ const Footer = () => {
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center space-x-3">
               <span className="w-2.5 h-2.5 rounded-full bg-[#4ade80] shadow-[0_0_10px_rgba(74,222,128,0.8)]" />
-              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              <h3 className="display-title text-xl sm:text-2xl">
                 {personalData.name}
               </h3>
             </div>
@@ -95,7 +95,7 @@ const Footer = () => {
 
           {/* Quick Nav Links */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+            <h4 className="heading-text text-xs uppercase text-gray-400">
               {t?.footer?.quickLinksTitle || "Quick Navigation"}
             </h4>
             <ul className="space-y-2">
@@ -114,13 +114,13 @@ const Footer = () => {
 
           {/* Contact Details */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+            <h4 className="heading-text text-xs uppercase text-gray-400">
               {t?.footer?.connectTitle || "Direct Contact"}
             </h4>
             <div className="space-y-2 text-sm text-gray-400">
               <p>
                 <span className="text-gray-500 text-xs block">Email</span>
-                <a href={`mailto:${personalData.email}`} className="text-gray-300 hover:text-emerald-400 transition-colors">
+                <a href={`mailto:${personalData.email}`} className="metadata-text break-words text-gray-300 hover:text-emerald-400 transition-colors">
                   {personalData.email}
                 </a>
               </p>
@@ -141,7 +141,7 @@ const Footer = () => {
 
           <button
             onClick={scrollToTop}
-            className="flex items-center space-x-2 px-4 py-2 rounded-full bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400 text-gray-400 hover:text-emerald-300 transition-all cursor-pointer"
+            className="heading-text flex items-center space-x-2 px-4 py-2 rounded-full bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400 text-gray-400 hover:text-emerald-300 transition-all cursor-pointer"
           >
             <span>Back to top</span>
             <ArrowUp size={14} />

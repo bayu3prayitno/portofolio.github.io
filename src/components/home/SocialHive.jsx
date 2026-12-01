@@ -78,7 +78,7 @@ export default function SocialHive({ social, onContact }) {
                   {PLATES.map((depth) => <span key={depth} className="hive-plate" style={{ "--depth": depth }} />)}
                   <span className="hive-face" />
                   <span className="hive-icon">{icon}</span>
-                  <span className="hive-label">{label}</span>
+                  <span className="hive-label heading-text">{label}</span>
                 </span>
               </span>
             </li>

@@ -23,7 +23,7 @@ export default function Dialog({ title, closeLabel, onClose, children }) {
     >
       <div className="p-6 sm:p-7">
         <div className="mb-4 flex items-start justify-between gap-4">
-          <h2 id="dialog-title" className="min-w-0 break-words text-2xl font-bold leading-tight tracking-tight">{title}</h2>
+          <h2 id="dialog-title" className="heading-text min-w-0 break-words text-2xl leading-tight">{title}</h2>
           <button type="button" onClick={() => ref.current.close()} aria-label={closeLabel} className="icon-button">
             <X size={18} aria-hidden="true" />
           </button>

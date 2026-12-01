@@ -1,19 +1,52 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --tracking-display: -0.03em;
+    --tracking-heading: -0.01em;
+    --tracking-meta: 0.02em;
+  }
+
   html {
     scroll-behavior: smooth;
   }
   
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: var(--font-sans);
+    @apply font-normal;
   }
 }
 
 @layer components {
+  .display-title {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-display);
+    @apply font-bold text-white;
+  }
+
+  .heading-text,
+  .btn-primary,
+  .btn-secondary,
+  .section-title {
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .heading-text {
+    @apply font-semibold;
+  }
+
+  .metadata-text {
+    font-family: var(--font-mono);
+    letter-spacing: var(--tracking-meta);
+    @apply font-normal;
+  }
+
   .btn-primary {
     @apply bg-primary-500 hover:bg-primary-600 text-white font-medium py-2 px-6 rounded-lg transition-colors duration-200;
   }
@@ -27,7 +60,7 @@
   }
   
   .section-title {
-    @apply text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center;
+    @apply text-3xl md:text-4xl font-semibold text-gray-900 dark:text-white mb-8 text-center;
   }
   
   .text-gradient {

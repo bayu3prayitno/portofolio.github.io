@@ -24,29 +24,29 @@ export default function Home() {
       <div className="bento-column">
         <section id="home" className="tile tile-intro">
           <div className="flex items-center justify-between gap-3">
-            <a href={social.github} target="_blank" rel="noopener noreferrer" className="rounded text-sm text-neutral-400 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
+            <a href={social.github} target="_blank" rel="noopener noreferrer" className="metadata-text rounded text-sm text-neutral-400 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
               @{username}
             </a>
-            <button type="button" onClick={toggleLanguage} aria-label={t.home.switchLanguage} className="-mr-2 inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-xs font-semibold text-neutral-500 transition-colors hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
+            <button type="button" onClick={toggleLanguage} aria-label={t.home.switchLanguage} className="metadata-text -mr-2 inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-xs text-neutral-500 transition-colors hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
               {["id", "en"].map((code) => (
                 <span key={code} className={code === language ? "text-white" : undefined}>{code.toUpperCase()}</span>
               ))}
             </button>
           </div>
 
-          <h1 className="intro-title">
+          <h1 className="intro-title display-title">
             {t.home.hello}
             <br />
             {t.home.intro} {firstName}
           </h1>
 
           <div className="mt-auto pt-10">
-            <p className="text-sm leading-6 text-neutral-400">
-              <span className="font-semibold text-white">{lead}.</span> {rest.join(". ")}
+            <p className="text-sm leading-relaxed text-neutral-400">
+              <strong className="font-medium text-white">{lead}.</strong> {rest.join(". ")}
             </p>
-            <ul className="mt-4 flex flex-wrap gap-1.5">
+            <ul className="mt-4 flex flex-wrap gap-x-1 gap-y-1.5 sm:gap-x-1.5">
               {t.hero.roles.map((role) => (
-                <li key={role} className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-neutral-300">{role}</li>
+                <li key={role} className="metadata-text rounded-full border border-white/10 px-2 py-1 text-xs text-neutral-300 sm:px-2.5">{role}</li>
               ))}
             </ul>
           </div>

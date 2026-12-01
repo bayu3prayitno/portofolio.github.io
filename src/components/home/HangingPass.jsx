@@ -113,10 +113,10 @@ export default function HangingPass({ gpa }) {
             <span className="pass-slot" />
             <span className="pass-card">
               <img src={getAssetPath(personalData.image)} alt={personalData.name} draggable={false} className="pass-photo" />
-              <span className="pass-name">{shortName}</span>
+              <span className="pass-name display-title">{shortName}</span>
               <span className="pass-caption">
-                <strong>{t.hero.title}</strong>
-                <span>{t.hero.cardRole}</span>
+                <strong className="heading-text">{t.hero.title}</strong>
+                <span className="metadata-text">{t.hero.cardRole}</span>
               </span>
             </span>
             <motion.span className="pass-sheen" style={{ backgroundPosition }} />
@@ -127,8 +127,8 @@ export default function HangingPass({ gpa }) {
             <span className="pass-card pass-back">
               {details.map(([label, value]) => (
                 <span key={label}>
-                  <span className="pass-back-label">{label}</span>
-                  <span className="pass-back-value">{value}</span>
+                  <span className="pass-back-label metadata-text">{label}</span>
+                  <span className="pass-back-value metadata-text">{value}</span>
                 </span>
               ))}
             </span>
@@ -137,8 +137,8 @@ export default function HangingPass({ gpa }) {
       </motion.div>
 
       <div className="pass-label">
-        <h2 className="text-sm font-semibold text-white">{t.home.pass}</h2>
-        <p className="mt-0.5 text-xs text-neutral-300/80">{t.home.flipHint}</p>
+        <h2 className="heading-text text-sm text-white">{t.home.pass}</h2>
+        <p className="mt-0.5 text-xs leading-relaxed text-neutral-300/80">{t.home.flipHint}</p>
       </div>
     </div>
   );

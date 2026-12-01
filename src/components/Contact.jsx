@@ -141,7 +141,7 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-xl bg-[#4ade80] hover:bg-[#3ec974] text-[#050607] font-bold text-sm tracking-wide flex items-center justify-center space-x-2 transition-all duration-200 hover:opacity-95 active:scale-[0.99] cursor-pointer shadow-md"
+                className="w-full py-3.5 rounded-xl bg-[#4ade80] hover:bg-[#3ec974] heading-text text-[#050607] text-sm flex items-center justify-center space-x-2 transition-all duration-200 hover:opacity-95 active:scale-[0.99] cursor-pointer shadow-md"
               >
                 <Send size={16} />
                 <span>{isSubmitting ? t.contact.sendingBtn : t.contact.sendBtn}</span>

@@ -98,7 +98,7 @@ const Skills = () => {
                 </div>
 
                 {/* Label */}
-                <span className="text-xs sm:text-sm font-medium text-gray-300 group-hover:text-white transition-colors duration-200 text-center tracking-tight truncate w-full">
+                <span className="metadata-text text-xs sm:text-sm text-gray-300 group-hover:text-white transition-colors duration-200 text-center truncate w-full">
                   {item.name}
                 </span>
               </motion.div>

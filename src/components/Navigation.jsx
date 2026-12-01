@@ -68,7 +68,7 @@ const Navigation = () => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`flex items-center space-x-1.5 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
+                  className={`flex items-center space-x-1.5 px-4 py-1.5 rounded-full heading-text text-xs transition-all duration-200 cursor-pointer ${
                     isActive
                       ? 'text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.2)]'
                       : 'text-gray-400 hover:text-white hover:bg-white/5 border border-transparent'
@@ -85,11 +85,11 @@ const Navigation = () => {
           <div className="absolute right-4 sm:right-6 lg:right-8 top-0 pointer-events-auto flex items-center space-x-2.5">
             <button
               onClick={toggleLanguage}
-              className="flex items-center space-x-2 px-3.5 py-2 sm:py-2.5 rounded-full bg-[#090c0a]/85 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400 text-xs font-mono font-bold text-gray-300 hover:text-emerald-400 shadow-[0_8px_25px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-all duration-200 cursor-pointer group"
+              className="flex items-center space-x-2 px-3.5 py-2 sm:py-2.5 rounded-full bg-[#090c0a]/85 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400 metadata-text text-xs text-gray-300 hover:text-emerald-400 shadow-[0_8px_25px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-all duration-200 cursor-pointer group"
               title="Switch Language / Ganti Bahasa"
             >
               <Globe size={14} className="text-emerald-400 group-hover:rotate-45 transition-transform duration-300" />
-              <span className="tracking-wider">
+              <span>
                 <span className={language === 'en' ? 'text-emerald-400' : 'text-gray-500'}>EN</span>
                 <span className="text-gray-600 mx-1">/</span>
                 <span className={language === 'id' ? 'text-emerald-400' : 'text-gray-500'}>ID</span>
@@ -127,7 +127,7 @@ const Navigation = () => {
                   <button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className={`flex items-center space-x-3 w-full px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer ${
+                    className={`flex items-center space-x-3 w-full px-4 py-2.5 rounded-xl heading-text text-sm font-medium transition-all duration-200 cursor-pointer ${
                       isActive
                         ? 'text-emerald-400 bg-emerald-500/15 border border-emerald-500/30'
                         : 'text-gray-300 hover:text-white hover:bg-white/5'

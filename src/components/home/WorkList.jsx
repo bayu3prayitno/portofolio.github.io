@@ -19,8 +19,8 @@ function Row({ image, title, meta }) {
           : <FileText size={18} aria-hidden="true" />}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-semibold text-white">{title}</span>
-        <span className="block truncate text-xs text-neutral-400">{meta}</span>
+        <span className="heading-text block truncate text-sm text-white">{title}</span>
+        <span className="metadata-text block truncate text-xs text-neutral-400">{meta}</span>
       </span>
       <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 text-neutral-600 transition-colors group-hover:text-white" />
     </>
@@ -49,7 +49,7 @@ export default function WorkList() {
 
   return (
     <>
-      <h2 className="tile-heading">{t.home.latestProjects}</h2>
+      <h2 className="tile-heading heading-text">{t.home.latestProjects}</h2>
       <ul className="mt-1">
         {t.projects.items.map((project) => (
           <li key={project.id}>
@@ -60,7 +60,7 @@ export default function WorkList() {
         ))}
       </ul>
 
-      <h2 className="tile-heading mt-4">{t.home.activities}</h2>
+      <h2 className="tile-heading heading-text mt-4">{t.home.activities}</h2>
       <ul className="mt-1">
         {activities.map((activity) => (
           <li key={activity.id}>
@@ -73,11 +73,11 @@ export default function WorkList() {
 
       {selected && (
         <Dialog title={selected.title} closeLabel={t.home.close} onClose={() => setSelectedId(null)}>
-          <p className="text-sm text-emerald-300">{metaOf(selected)}</p>
+          <p className="metadata-text text-sm text-emerald-300">{metaOf(selected)}</p>
           {selected.image && (
             <img src={getAssetPath(selected.image)} alt="" className="mt-4 max-h-80 w-full rounded-xl bg-white/5 object-contain" />
           )}
-          <p className="mt-4 text-sm leading-6 text-neutral-300">{selected.description}</p>
+          <p className="mt-4 text-sm leading-relaxed text-neutral-300">{selected.description}</p>
           {selected.certificate && (
             <a href={getAssetPath(selected.certificate)} target="_blank" rel="noopener noreferrer" className="pill pill-light mt-5 w-fit">
               {t.activities.viewDoc}

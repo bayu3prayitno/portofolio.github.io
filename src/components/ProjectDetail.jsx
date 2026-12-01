@@ -37,11 +37,11 @@ export default function ProjectDetail() {
     <div className="min-h-screen bg-gradient-to-br from-[#0e211a] via-[#0b1714] to-[#080d0b]">
       <div className="relative isolate mx-auto max-w-[1440px] px-4 py-4 sm:px-8 sm:py-7">
         <nav className="relative z-10 flex items-center justify-between gap-3 px-5 py-4 sm:px-9 lg:px-12">
-          <a href={`${import.meta.env.BASE_URL}#projects`} className="inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-medium text-gray-200 transition hover:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
+          <a href={`${import.meta.env.BASE_URL}#projects`} className="heading-text inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-medium text-gray-200 transition hover:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
             <ArrowLeft size={18} className="shrink-0 text-emerald-400" aria-hidden="true" />
             {labels.back}
           </a>
-          <button type="button" onClick={toggleLanguage} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-white/15 bg-black/20 px-4 text-sm text-gray-200 transition hover:border-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
+          <button type="button" onClick={toggleLanguage} className="metadata-text inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-white/15 bg-black/20 px-4 text-sm text-gray-200 transition hover:border-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
             <Globe size={16} className="text-emerald-400" aria-hidden="true" />
             <span lang={language === "id" ? "en" : "id"}>{language === "id" ? "English" : "Indonesia"}</span>
           </button>
@@ -50,22 +50,22 @@ export default function ProjectDetail() {
         <article className="px-5 pb-8 pt-4 sm:px-9 sm:pb-12 lg:px-12">
           <div className={slides.length ? "grid items-center gap-5 lg:min-h-[65vh] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.45fr)] lg:gap-8" : "max-w-3xl py-12"}>
             <header className="relative z-10 min-w-0 lg:py-10">
-              {project?.category && <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">{project.category}</p>}
-              <h1 className="break-words text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">{pageTitle}</h1>
+              {project?.category && <p className="metadata-text mb-4 text-xs uppercase text-emerald-300">{project.category}</p>}
+              <h1 className="heading-text break-words text-4xl leading-[1.05] sm:text-6xl xl:text-7xl">{pageTitle}</h1>
               {project?.description && (
-                <p className="mt-5 max-w-xl whitespace-pre-line break-words text-sm leading-7 text-gray-300 sm:text-base">{project.description}</p>
+                <p className="mt-5 max-w-xl whitespace-pre-line break-words text-sm leading-relaxed text-gray-300 sm:text-base">{project.description}</p>
               )}
 
               {(project?.liveDemo || project?.github) && (
                 <div className="mt-7 flex flex-wrap gap-3">
                   {project.liveDemo && (
-                    <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-emerald-300 px-5 text-sm font-semibold text-[#07120d] transition hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300">
+                    <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="heading-text inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-emerald-300 px-5 text-sm text-[#07120d] transition hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300">
                       {t.projects.livePreview}
                       <ExternalLink size={16} aria-hidden="true" />
                     </a>
                   )}
                   {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/20 px-5 text-sm font-semibold transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="heading-text inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/20 px-5 text-sm transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
                       <Github size={16} aria-hidden="true" />
                       {t.projects.sourceCode}
                     </a>
@@ -79,22 +79,22 @@ export default function ProjectDetail() {
 
           {project?.technologies?.length > 0 && (
             <section className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-6 lg:mt-12">
-              <h2 className="text-sm font-semibold text-white">{labels.technologies}</h2>
+              <h2 className="heading-text text-sm text-white">{labels.technologies}</h2>
               <ul className="flex flex-wrap gap-2">
                 {project.technologies.map((tech, index) => (
-                  <li key={index} className="max-w-full break-words rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-medium text-emerald-200">{tech}</li>
+                  <li key={index} className="metadata-text max-w-full break-words rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs text-emerald-200">{tech}</li>
                 ))}
               </ul>
             </section>
           )}
           {project?.features?.length > 0 && (
             <section className="mt-10 border-t border-white/10 pt-8" aria-labelledby="project-features">
-              <h2 id="project-features" className="text-2xl font-bold tracking-tight text-white">{labels.features}</h2>
+              <h2 id="project-features" className="heading-text text-2xl text-white">{labels.features}</h2>
               <ul className="mt-5 grid gap-3 md:grid-cols-2">
                 {project.features.map((feature) => (
                   <li key={feature.title} className="rounded-2xl border border-white/10 bg-black/20 p-5">
-                    <h3 className="font-semibold text-emerald-200">{feature.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-gray-300">{feature.description}</p>
+                    <h3 className="heading-text text-emerald-200">{feature.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-300">{feature.description}</p>
                   </li>
                 ))}
               </ul>

@@ -60,16 +60,16 @@ const Projects = () => {
               <div className="relative z-10 px-3 py-2 rounded-[14px] transition-all duration-300 group-hover:bg-[#113821] flex flex-col justify-center space-y-1">
                 {/* Row 1: Title & Category */}
                 <div className="flex flex-wrap items-start gap-x-3 gap-y-1">
-                  <h3 className="font-bold text-xs sm:text-sm text-white tracking-tight break-words">
+                  <h3 className="heading-text text-xs sm:text-sm text-white break-words">
                     {project.title}
                   </h3>
-                  <span className="text-[10px] sm:text-[11px] font-medium text-gray-400 group-hover:text-emerald-300 whitespace-nowrap flex-shrink-0">
+                  <span className="metadata-text text-[10px] sm:text-[11px] text-gray-400 group-hover:text-emerald-300 whitespace-nowrap flex-shrink-0">
                     {project.category || "Web Application"}
                   </span>
                 </div>
 
                 {/* Row 2: Technologies */}
-                <div className="text-[9px] sm:text-[10px] text-gray-500 group-hover:text-gray-300 font-mono tracking-tight break-words">
+                <div className="metadata-text text-[9px] sm:text-[10px] text-gray-500 group-hover:text-gray-300 break-words">
                   {project.techText || (project.technologies ? project.technologies.join(', ') : 'HTML, CSS, JS')}
                 </div>
               </div>

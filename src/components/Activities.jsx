@@ -100,7 +100,7 @@ const Activities = () => {
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
+                className={`px-4 sm:px-5 py-1.5 sm:py-2 rounded-full heading-text text-xs sm:text-sm transition-all duration-200 cursor-pointer ${
                   activeTab === tab
                     ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-[0_0_15px_rgba(74,222,128,0.2)]'
                     : 'bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white border border-white/10'
@@ -160,11 +160,11 @@ const Activities = () => {
                     />
                   )}
                   {/* Category Badge */}
-                  <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/70 border border-white/20 text-emerald-400 text-[10px] font-bold tracking-wider uppercase backdrop-blur-sm">
+                  <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/70 border border-white/20 text-emerald-400 metadata-text text-[10px] uppercase backdrop-blur-sm">
                     {activity.categoryLabel}
                   </div>
                   {/* Date Badge */}
-                  <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-black/70 border border-white/20 text-gray-300 text-[10px] font-mono backdrop-blur-sm">
+                  <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-black/70 border border-white/20 text-gray-300 metadata-text text-[10px] backdrop-blur-sm">
                     {activity.date}
                   </div>
                 </div>
@@ -173,7 +173,7 @@ const Activities = () => {
                 <div className="px-1 space-y-1.5">
                   <div className="flex items-center space-x-2">
                     <Icon className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                    <h3 className="font-bold text-sm text-white tracking-tight line-clamp-1 group-hover:text-emerald-400 transition-colors">
+                    <h3 className="heading-text text-sm text-white line-clamp-1 group-hover:text-emerald-400 transition-colors">
                       {activity.title}
                     </h3>
                   </div>
@@ -210,10 +210,10 @@ const Activities = () => {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                    <span className="metadata-text text-xs uppercase text-emerald-400">
                       {activeActivity.categoryLabel} • {activeActivity.date}
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mt-1">
+                    <h3 className="heading-text text-xl sm:text-2xl text-white mt-1">
                       {activeActivity.title}
                     </h3>
                   </div>
@@ -253,7 +253,7 @@ const Activities = () => {
                       href={activeActivity.certificate}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-black font-bold text-xs sm:text-sm shadow-md transition-all"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-600 heading-text text-black text-xs sm:text-sm shadow-md transition-all"
                     >
                       <ExternalLink size={16} />
                       <span>{t.activities.viewDoc}</span>

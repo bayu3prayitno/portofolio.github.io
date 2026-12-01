@@ -28,7 +28,14 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: 'var(--font-display)',
+        sans: 'var(--font-sans)',
+        mono: 'var(--font-mono)',
+      },
+      letterSpacing: {
+        display: 'var(--tracking-display)',
+        heading: 'var(--tracking-heading)',
+        meta: 'var(--tracking-meta)',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',

@@ -24,11 +24,11 @@ const Education = () => {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center space-y-3 mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-emerald-400 text-xs font-mono tracking-widest uppercase mb-2">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-emerald-400 metadata-text text-xs uppercase mb-2">
             <Terminal size={12} />
             <span>{t?.education?.milestone || "Academic Milestones"}</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+          <h2 className="heading-text text-3xl sm:text-4xl lg:text-5xl text-white">
             {t?.education?.titlePrefix || "Educational"}{" "}
             <span className="text-[#4ade80]">{t?.education?.titleHighlight || "Journey"}</span>
           </h2>
@@ -57,22 +57,22 @@ const Education = () => {
                 
                 {/* Header Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
-                  <div className="flex items-center gap-2 text-[11px] font-mono tracking-wider text-emerald-400 uppercase">
+                  <div className="flex items-center gap-2 metadata-text text-[11px] text-emerald-400 uppercase">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     <span>{primaryEdu.level}</span>
                   </div>
-                  <div className="text-[11px] font-mono text-gray-500">
+                  <div className="metadata-text text-[11px] text-gray-500">
                     {primaryEdu.period}
                   </div>
                 </div>
 
                 {/* Institution & Degree */}
                 <div className="space-y-1.5">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 flex items-center gap-1.5">
+                  <p className="metadata-text text-xs uppercase text-gray-400 flex items-center gap-1.5">
                     <School size={14} className="text-emerald-400" />
                     <span>{primaryEdu.institution}</span>
                   </p>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
+                  <h3 className="heading-text text-2xl sm:text-3xl text-white leading-snug">
                     {primaryEdu.degree}
                   </h3>
                 </div>
@@ -80,18 +80,18 @@ const Education = () => {
                 {/* GPA & Honor Highlight Box */}
                 <div className="p-4 sm:p-5 rounded-2xl bg-black/40 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-4 backdrop-blur-sm">
                   <div>
-                    <span className="text-[10px] font-mono uppercase text-gray-400 tracking-wider block">
+                    <span className="metadata-text text-[10px] uppercase text-gray-400 block">
                       {t?.education?.scoreLabel || "Cumulative GPA Score"}
                     </span>
                     <div className="flex items-baseline gap-1.5 mt-0.5">
-                      <span className="text-3xl sm:text-4xl font-extrabold text-[#4ade80] font-mono tracking-tight">
+                      <span className="metadata-text text-3xl sm:text-4xl text-[#4ade80]">
                         {primaryEdu.gpa}
                       </span>
-                      <span className="text-sm font-mono text-gray-500">/ {primaryEdu.maxGpa}</span>
+                      <span className="metadata-text text-sm text-gray-500">/ {primaryEdu.maxGpa}</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+                  <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 metadata-text text-emerald-300 text-xs">
                     <Award size={15} className="text-emerald-400" />
                     <span>{primaryEdu.honors}</span>
                   </div>
@@ -99,7 +99,7 @@ const Education = () => {
 
                 {/* Capstone / Focus Overview */}
                 <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                  <span className="text-gray-500 block text-[11px] font-mono uppercase tracking-wider mb-1">
+                  <span className="text-gray-500 block metadata-text text-[11px] uppercase mb-1">
                     {t?.education?.focusLabel || "Focus & Applied Engineering:"}
                   </span>
                   {primaryEdu.thesis}
@@ -113,7 +113,7 @@ const Education = () => {
                     {primaryEdu.domains.map((domain, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-300 text-xs font-medium group-hover:border-emerald-500/30 transition-colors"
+                        className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 metadata-text text-gray-300 text-xs group-hover:border-emerald-500/30 transition-colors"
                       >
                         #{domain}
                       </span>
@@ -142,29 +142,29 @@ const Education = () => {
                 
                 {/* Header Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
-                  <div className="flex items-center gap-2 text-[11px] font-mono tracking-wider text-blue-400 uppercase">
+                  <div className="flex items-center gap-2 metadata-text text-[11px] text-blue-400 uppercase">
                     <span className="w-2 h-2 rounded-full bg-blue-400" />
                     <span>{secondaryEdu.level}</span>
                   </div>
-                  <div className="text-[11px] font-mono text-gray-500">
+                  <div className="metadata-text text-[11px] text-gray-500">
                     {secondaryEdu.period}
                   </div>
                 </div>
 
                 {/* Institution & Degree */}
                 <div className="space-y-1.5">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 flex items-center gap-1.5">
+                  <p className="metadata-text text-xs uppercase text-gray-400 flex items-center gap-1.5">
                     <BookOpen size={14} className="text-blue-400" />
                     <span>{secondaryEdu.institution}</span>
                   </p>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
+                  <h3 className="heading-text text-xl sm:text-2xl text-white leading-snug">
                     {secondaryEdu.degree}
                   </h3>
                 </div>
 
                 {/* Foundation Note Box */}
                 <div className="p-4 rounded-2xl bg-black/40 border border-blue-500/20 space-y-1 backdrop-blur-sm">
-                  <span className="text-[10px] font-mono uppercase text-blue-400 tracking-wider block">
+                  <span className="metadata-text text-[10px] uppercase text-blue-400 block">
                     {t?.education?.foundationTrack || "Core Foundation Track"}
                   </span>
                   <p className="text-xs text-gray-300 leading-relaxed">
@@ -184,7 +184,7 @@ const Education = () => {
                     {secondaryEdu.domains.map((domain, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-300 text-xs font-medium group-hover:border-blue-400/30 transition-colors"
+                        className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 metadata-text text-gray-300 text-xs group-hover:border-blue-400/30 transition-colors"
                       >
                         #{domain}
                       </span>
