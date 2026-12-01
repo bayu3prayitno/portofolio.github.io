@@ -3,9 +3,9 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ImageOff, Pause, Play } from "lucide-react";
 
 const positions = [
-  { x: "-45%", y: "-46%", scale: 0.56, rotate: -12, opacity: 0.48, zIndex: 1 },
+  { x: "-36%", y: "-41%", scale: 0.56, rotate: -12, opacity: 0.48, zIndex: 1 },
   { x: "0%", y: "0%", scale: 1, rotate: 0, opacity: 1, zIndex: 2 },
-  { x: "45%", y: "46%", scale: 0.56, rotate: 12, opacity: 0.48, zIndex: 1 },
+  { x: "36%", y: "41%", scale: 0.56, rotate: 12, opacity: 0.48, zIndex: 1 },
 ];
 
 const hiddenPosition = (direction) => ({
@@ -82,7 +82,7 @@ export default function ProjectCarousel({ slides, labels }) {
               exit="leaving"
               variants={{ leaving: (step) => hiddenPosition(-step) }}
               transition={{ duration: reducedMotion ? 0 : 0.56, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute h-[57%] w-[73%] overflow-hidden rounded-xl border border-emerald-100/20 bg-[#0a1410] shadow-[0_22px_60px_rgba(0,0,0,0.5)] sm:rounded-2xl"
+              className="pointer-events-none absolute h-[78%] w-[90%]"
             >
               {failedImages.includes(slide.image) ? (
                 <div className="grid h-full place-content-center justify-items-center gap-2 p-4 text-center text-sm text-gray-300">

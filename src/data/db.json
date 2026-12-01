@@ -217,6 +217,19 @@
   ],
   "ui": {
     "en": {
+      "home": {
+        "hello": "Hello!",
+        "intro": "I'm",
+        "pass": "Digital Pass",
+        "flipHint": "Click the card to flip it",
+        "latestProjects": "Latest projects",
+        "activities": "Activities & certificates",
+        "gpa": "GPA",
+        "close": "Close",
+        "social": "Social links",
+        "phone": "Phone",
+        "switchLanguage": "Ganti ke Bahasa Indonesia"
+      },
       "nav": {
         "home": "Home",
         "profile": "About",
@@ -293,6 +306,19 @@
       }
     },
     "id": {
+      "home": {
+        "hello": "Halo!",
+        "intro": "Saya",
+        "pass": "Digital Pass",
+        "flipHint": "Klik kartu untuk membalik",
+        "latestProjects": "Proyek terbaru",
+        "activities": "Kegiatan & sertifikat",
+        "gpa": "IPK",
+        "close": "Tutup",
+        "social": "Media sosial",
+        "phone": "Telepon",
+        "switchLanguage": "Switch to English"
+      },
       "nav": {
         "home": "Beranda",
         "profile": "Tentang",

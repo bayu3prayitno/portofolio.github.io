@@ -12,16 +12,16 @@ export default function ProjectDetail() {
   const otherLanguage = language === "id" ? "en" : "id";
   const matchesRoute = (project) => id != null
     ? String(project.id) === id
-    : projectSlug(project.title) === slug;
+    : (project.slug ?? projectSlug(project.title)) === slug;
 
   const otherProject = translations[otherLanguage].projects.items.find(matchesRoute);
   const project = t.projects.items.find(matchesRoute)
     ?? t.projects.items.find((item) => item.id === otherProject?.id);
   const labels = t.projects.detail;
 
-  const images = project ? [project.image, ...(project.gallery ?? [])]
+  const images = (project?.gallery ?? [])
     .filter((image) => typeof image === "string" && image.trim())
-    .map((image) => getAssetPath(image.trim())) : [];
+    .map((image) => getAssetPath(image.trim()));
   const slides = [...new Set(images)].map((image) => ({ image, title: project.title }));
   const pageTitle = project?.title ?? labels.missing;
 
@@ -83,6 +83,19 @@ export default function ProjectDetail() {
               <ul className="flex flex-wrap gap-2">
                 {project.technologies.map((tech, index) => (
                   <li key={index} className="max-w-full break-words rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-medium text-emerald-200">{tech}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {project?.features?.length > 0 && (
+            <section className="mt-10 border-t border-white/10 pt-8" aria-labelledby="project-features">
+              <h2 id="project-features" className="text-2xl font-bold tracking-tight text-white">{labels.features}</h2>
+              <ul className="mt-5 grid gap-3 md:grid-cols-2">
+                {project.features.map((feature) => (
+                  <li key={feature.title} className="rounded-2xl border border-white/10 bg-black/20 p-5">
+                    <h3 className="font-semibold text-emerald-200">{feature.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-gray-300">{feature.description}</p>
+                  </li>
                 ))}
               </ul>
             </section>

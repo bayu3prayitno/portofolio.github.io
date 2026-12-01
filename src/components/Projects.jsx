@@ -39,7 +39,7 @@ const Projects = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.04 }}
               whileHover={{ y: -4, scale: 1.02 }}
-              href={`${import.meta.env.BASE_URL}projects/${encodeURIComponent(projectSlug(project.title))}`}
+              href={`${import.meta.env.BASE_URL}projects/${encodeURIComponent(project.slug ?? projectSlug(project.title))}`}
               className="group relative rounded-[22px] bg-[#0c100e] hover:bg-[#0c100e] border border-white/10 hover:border-emerald-500/70 p-2.5 flex flex-col justify-between transition-all duration-300 shadow-md hover:shadow-[0_12px_28px_rgba(0,0,0,0.8)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400 overflow-hidden"
             >
               {/* Project Image Window */}
@@ -59,8 +59,8 @@ const Projects = () => {
               {/* Bottom Project Details Bar (Deep calm forest-emerald tone on hover) */}
               <div className="relative z-10 px-3 py-2 rounded-[14px] transition-all duration-300 group-hover:bg-[#113821] flex flex-col justify-center space-y-1">
                 {/* Row 1: Title & Category */}
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-bold text-xs sm:text-sm text-white tracking-tight truncate">
+                <div className="flex flex-wrap items-start gap-x-3 gap-y-1">
+                  <h3 className="font-bold text-xs sm:text-sm text-white tracking-tight break-words">
                     {project.title}
                   </h3>
                   <span className="text-[10px] sm:text-[11px] font-medium text-gray-400 group-hover:text-emerald-300 whitespace-nowrap flex-shrink-0">
@@ -69,7 +69,7 @@ const Projects = () => {
                 </div>
 
                 {/* Row 2: Technologies */}
-                <div className="text-[9px] sm:text-[10px] text-gray-500 group-hover:text-gray-300 font-mono tracking-tight truncate">
+                <div className="text-[9px] sm:text-[10px] text-gray-500 group-hover:text-gray-300 font-mono tracking-tight break-words">
                   {project.techText || (project.technologies ? project.technologies.join(', ') : 'HTML, CSS, JS')}
                 </div>
               </div>

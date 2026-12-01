@@ -57,6 +57,7 @@ const buildTranslation = (lang) => {
   const ui = db.ui[lang] || db.ui.id;
   return {
     nav: ui.nav,
+    home: ui.home,
     hero: {
       status: db.hero.status[lang] || db.hero.status.id,
       greeting: db.hero.greeting[lang] || db.hero.greeting.id,
@@ -81,13 +82,14 @@ const buildTranslation = (lang) => {
     projects: {
       ...ui.projects,
       detail: lang === 'id'
-        ? { back: 'Kembali ke daftar proyek', missing: 'Proyek tidak tersedia', preview: 'Pratinjau proyek', previous: 'Gambar sebelumnya', next: 'Gambar berikutnya', pause: 'Jeda carousel', play: 'Putar carousel', technologies: 'Teknologi', previewUnavailable: 'Pratinjau gambar tidak tersedia' }
-        : { back: 'Back to projects', missing: 'Project unavailable', preview: 'Project previews', previous: 'Previous image', next: 'Next image', pause: 'Pause carousel', play: 'Play carousel', technologies: 'Technologies', previewUnavailable: 'Image preview unavailable' },
+        ? { back: 'Kembali ke daftar proyek', missing: 'Proyek tidak tersedia', preview: 'Pratinjau proyek', previous: 'Gambar sebelumnya', next: 'Gambar berikutnya', pause: 'Jeda carousel', play: 'Putar carousel', technologies: 'Teknologi', features: 'Fitur Utama', previewUnavailable: 'Pratinjau gambar tidak tersedia' }
+        : { back: 'Back to projects', missing: 'Project unavailable', preview: 'Project previews', previous: 'Previous image', next: 'Next image', pause: 'Pause carousel', play: 'Play carousel', technologies: 'Technologies', features: 'Key Features', previewUnavailable: 'Image preview unavailable' },
       items: projects.map(p => ({
         ...p,
         title: typeof p.title === 'object' ? p.title[lang] || p.title.id : p.title,
         category: typeof p.category === 'object' ? p.category[lang] || p.category.id : p.category,
         description: typeof p.description === 'object' ? p.description[lang] || p.description.id : p.description,
+        features: p.features?.[lang] ?? p.features?.id,
         techText: p.techText || (p.technologies ? p.technologies.join(', ') : ''),
       })),
     },

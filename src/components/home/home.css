@@ -1,0 +1,576 @@
+/* ---------- Bento layout ---------- */
+.bento {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  max-width: 560px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bento-column {
+  display: contents;
+}
+
+.tile {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgb(255 255 255 / 0.07);
+  background-color: #0a0b0b;
+  background-origin: border-box;
+}
+
+.tile-intro {
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  padding: 18px 22px 22px;
+  background-image: linear-gradient(180deg, #131615 0%, #0a0b0b 55%);
+}
+
+.tile-location {
+  order: 2;
+  display: flex;
+  align-items: center;
+  min-height: 92px;
+  padding: 16px 22px;
+}
+
+.tile-actions {
+  order: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+
+.tile-pass {
+  height: min(150vw, 680px);
+}
+
+.tile-social {
+  order: 3;
+  min-height: 390px;
+  container-type: inline-size;
+  background-image: radial-gradient(120% 90% at 0% 0%, rgb(14 30 104 / 0.7), transparent 64%);
+}
+
+.tile-work {
+  order: 4;
+  padding: 16px 12px;
+}
+
+.tile-heading {
+  padding-inline: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.intro-title {
+  margin-top: 14px;
+  font-size: clamp(3rem, 4.3vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .bento {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .tile-intro { grid-area: 1 / 1; }
+  .tile-pass { grid-area: 1 / 2 / span 3; height: 640px; }
+  .tile-actions { grid-area: 2 / 1; }
+  .tile-location { grid-area: 3 / 1; }
+  .tile-social { grid-area: 4 / 1; }
+  .tile-work { grid-area: 4 / 2; }
+}
+
+@media (min-width: 1024px) {
+  .bento {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 600px;
+    grid-template-columns: minmax(0, 28fr) minmax(0, 42fr) minmax(0, 28fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .bento-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .tile-intro { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+  .tile-location,
+  .tile-actions { order: 0; flex: none; }
+  .tile-pass { grid-area: auto; height: auto; min-height: 0; }
+  .tile-social { order: 0; flex: 0 0 38%; min-height: 0; }
+  .tile-work { order: 0; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.16) transparent; }
+}
+
+/* ---------- Controls ---------- */
+.pill,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.pill {
+  padding-inline: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill-light { background: #fff; color: #0a0b0b; }
+.pill-light:hover { background: #bbf7d0; }
+
+.pill-dark,
+.icon-button { background: rgb(255 255 255 / 0.07); color: #fff; }
+.pill-dark:hover,
+.icon-button:hover { background: rgb(255 255 255 / 0.14); }
+
+.icon-button { flex: none; width: 44px; }
+
+.pill:focus-visible,
+.icon-button:focus-visible,
+.pass-body:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 3px;
+}
+
+/* ---------- Location ---------- */
+.location-map {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 58%;
+  max-height: 84%;
+  transform: translateY(-50%);
+  mask-image: linear-gradient(90deg, transparent, #000 30%);
+}
+
+.location-pulse {
+  fill: rgb(74 222 128 / 0.35);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: location-pulse 2.6s ease-out infinite;
+}
+
+@keyframes location-pulse {
+  from { transform: scale(0.4); opacity: 1; }
+  80%, to { transform: scale(1.5); opacity: 0; }
+}
+
+/* ---------- Social hive ---------- */
+.hive-scene {
+  --hex: min(28cqw, 124px);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hive {
+  position: relative;
+  width: calc(var(--hex) * 3);
+  height: calc(var(--hex) * 2.887);
+}
+
+.hive-lines {
+  position: absolute;
+  top: calc(var(--hex) * -0.02);
+  left: calc(var(--hex) * -0.02);
+  width: calc(var(--hex) * 3.04);
+  height: calc(var(--hex) * 2.927);
+  opacity: 0.11;
+  pointer-events: none;
+}
+
+.hive-spotlight {
+  opacity: 0;
+  transition: opacity 0.3s;
+  mask-image: radial-gradient(circle calc(var(--hex) * 1.25) at var(--spot-x, 50%) var(--spot-y, 50%), #000, transparent);
+}
+
+.hive-scene:hover .hive-spotlight { opacity: 0.3; }
+
+/* --lift drives every part of the raised state: 0 at rest, 1 when highlighted. */
+.hive-cell {
+  --lift: 0;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --thickness: calc(var(--hex) * 0.2);
+  --hexagon: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  position: absolute;
+  left: calc(var(--x) * var(--hex));
+  top: calc(var(--y) * var(--hex) * 0.866);
+  width: var(--hex);
+  height: calc(var(--hex) * 1.1547);
+  perspective: calc(var(--hex) * 6);
+  pointer-events: none;
+  z-index: 0;
+  transition: z-index 0s 0.3s;
+}
+
+@media (hover: hover) {
+  .hive-cell:hover { --lift: 1; z-index: 2; transition-delay: 0s; }
+}
+
+.hive-cell:active,
+.hive-cell:has(:focus-visible) { --lift: 1; z-index: 2; transition-delay: 0s; }
+
+.hive-link {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--hexagon);
+  pointer-events: auto;
+  outline: none;
+}
+
+.hive-pop,
+.hive-tilt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  color: rgb(255 255 255 / calc(0.82 + 0.18 * var(--lift)));
+}
+
+.hive-pop {
+  transform: scale3d(calc(1 + 0.13 * var(--lift)), calc(1 + 0.13 * var(--lift)), calc(1 + 0.13 * var(--lift)));
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hive-tilt {
+  transform: rotateX(calc((16deg + var(--tilt-x)) * var(--lift))) rotateY(calc(var(--tilt-y) * var(--lift)));
+  transition: transform 0.25s ease-out;
+}
+
+.hive-plate,
+.hive-face,
+.hive-shadow {
+  position: absolute;
+  inset: 0;
+  opacity: var(--lift);
+  transition: opacity 0.18s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hive-plate {
+  clip-path: var(--hexagon);
+  background: linear-gradient(100deg, #15181d, #3a424c 45%, #1b1f25);
+  transform: translateZ(calc(var(--thickness) * var(--lift) * (var(--depth) / 10 - 1)));
+}
+
+.hive-face {
+  clip-path: var(--hexagon);
+  background: linear-gradient(160deg, #a9b4bf, #49525c 45%, #79848f);
+}
+
+.hive-face::after {
+  content: "";
+  position: absolute;
+  inset: 1.3px;
+  clip-path: inherit;
+  background: linear-gradient(165deg, #3b434d, #22272d 58%, #1a1d22);
+}
+
+.hive-cell:has(:focus-visible) .hive-face::after { background: linear-gradient(165deg, #1f7a52, #124a33 60%, #0d3424); }
+
+.hive-shadow {
+  inset: 4% 0 -10%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.75), transparent);
+  transform: translateZ(calc(var(--thickness) * -1.4)) scale(1.15);
+}
+
+.hive-icon {
+  position: relative;
+  display: block;
+  transform: translate3d(0, calc(-40% * var(--lift)), calc(var(--hex) * 0.14 * var(--lift)));
+  filter: drop-shadow(0 0 calc(9px * var(--lift)) rgb(255 255 255 / calc(0.5 * var(--lift))));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s;
+}
+
+.hive-icon > * {
+  display: block;
+  width: calc(var(--hex) * 0.24);
+  height: calc(var(--hex) * 0.24);
+}
+
+.hive-orb {
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, #4ade80, #22d3ee, #3b5bff, #c084fc, #4ade80);
+  box-shadow: inset 0 0 6px rgb(255 255 255 / 0.45);
+}
+
+.hive-label {
+  position: absolute;
+  inset-inline: 0;
+  top: 63%;
+  text-align: center;
+  font-size: clamp(11px, calc(var(--hex) * 0.125), 14px);
+  line-height: 1.2;
+  opacity: var(--lift);
+  transform: translate3d(0, calc(6px * (1 - var(--lift))), calc(var(--hex) * 0.08 * var(--lift)));
+  transition: opacity 0.2s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Touch screens have no hover, so the labels stay visible. */
+@media (hover: none) {
+  .hive-icon { transform: translate3d(0, -40%, calc(var(--hex) * 0.14 * var(--lift))); }
+  .hive-label { opacity: calc(0.75 + 0.25 * var(--lift)); transform: translate3d(0, 0, calc(var(--hex) * 0.08 * var(--lift))); }
+}
+
+@media (min-width: 1024px) {
+  .hive-scene { --hex: min(29cqw, max(70px, 11.6vh), 140px); }
+}
+
+/* ---------- Digital pass ---------- */
+.tile-pass {
+  container-type: size;
+  background-image:
+    radial-gradient(75% 55% at 12% 0%, rgb(34 139 74 / 0.85), transparent 72%),
+    radial-gradient(70% 52% at 96% 0%, rgb(28 58 178 / 0.9), transparent 72%),
+    linear-gradient(180deg, #0c2a24 0%, #06100e 52%, #040505 100%);
+}
+
+.pass-scene {
+  --pass-height: min(67cqh, 112cqw);
+  --pass-width: calc(var(--pass-height) * 0.69);
+  position: absolute;
+  inset: 0;
+}
+
+.pass-swing {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--pass-width);
+  margin-left: calc(var(--pass-width) / -2);
+  transform-origin: top center;
+  perspective: 1300px;
+  perspective-origin: 50% 60%;
+}
+
+.pass-strap {
+  width: 26px;
+  height: 9cqh;
+  background: linear-gradient(90deg, #07100c, #1b3a2b 30%, #142b20 70%, #050a08);
+}
+
+.pass-clasp {
+  position: relative;
+  z-index: 2;
+  width: 38px;
+  margin-top: -3px;
+  margin-bottom: -27px;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.45));
+  pointer-events: none;
+}
+
+.pass-body {
+  position: relative;
+  width: var(--pass-width);
+  height: var(--pass-height);
+  border-radius: calc(var(--pass-width) * 0.075);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.pass-edge,
+.pass-face {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--pass-width) * 0.075);
+}
+
+.pass-edge {
+  border: 1.5px solid rgb(220 255 240 / 0.17);
+}
+
+.pass-face {
+  display: block;
+  backface-visibility: hidden;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05) 40%, rgb(255 255 255 / 0.12));
+  border: 1px solid rgb(255 255 255 / 0.4);
+  box-shadow: inset 0 0 22px rgb(255 255 255 / 0.1);
+}
+
+.pass-slot {
+  position: absolute;
+  top: calc(var(--pass-height) * 0.022);
+  left: 50%;
+  width: 20%;
+  height: calc(var(--pass-height) * 0.026);
+  transform: translateX(-50%);
+  border-radius: 99px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  background: rgb(0 0 0 / 0.4);
+}
+
+.pass-card {
+  position: absolute;
+  inset: calc(var(--pass-height) * 0.07) calc(var(--pass-width) * 0.04) calc(var(--pass-width) * 0.04);
+  overflow: hidden;
+  border-radius: calc(var(--pass-width) * 0.045);
+  background: #050807;
+  box-shadow: 0 2px 14px rgb(0 0 0 / 0.5);
+  text-align: left;
+}
+
+.pass-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  transform: translateY(4%) scale(1.14);
+  transform-origin: 50% 40%;
+  filter: brightness(1.22) contrast(1.02);
+  user-select: none;
+}
+
+.pass-name {
+  position: absolute;
+  inset-inline: 0;
+  top: 4%;
+  text-align: center;
+  font-size: calc(var(--pass-width) * 0.155);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: rgb(240 255 248 / 0.92);
+}
+
+.pass-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 22% 6% 5.5%;
+  background: linear-gradient(0deg, rgb(3 6 5 / 0.95) 25%, transparent);
+  font-size: calc(var(--pass-width) * 0.04);
+  line-height: 1.35;
+  color: rgb(255 255 255 / 0.74);
+}
+
+.pass-caption strong {
+  font-size: calc(var(--pass-width) * 0.052);
+  font-weight: 600;
+  color: #fff;
+}
+
+.pass-back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--pass-height) * 0.032);
+  padding: 9%;
+  background: radial-gradient(120% 70% at 0% 0%, #12452b, transparent 70%), radial-gradient(110% 70% at 100% 100%, #12255c, transparent 70%), #060a09;
+}
+
+.pass-back-label,
+.pass-back-value {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.pass-back-label {
+  font-size: calc(var(--pass-width) * 0.038);
+  color: rgb(190 242 215 / 0.75);
+}
+
+.pass-back-value {
+  margin-top: 2px;
+  font-size: calc(var(--pass-width) * 0.048);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.pass-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.2) 47%, rgb(255 255 255 / 0.05) 53%, transparent 60%) no-repeat;
+  background-size: 260% 100%;
+  pointer-events: none;
+}
+
+.pass-label {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 4cqh;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* ---------- Dialog ---------- */
+.dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 22px;
+  background: #0f1110;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(6px);
+}
+
+body:has(.dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .location-pulse { animation: none; }
+  .dialog,
+  .hive-pop,
+  .hive-tilt,
+  .hive-plate,
+  .hive-face,
+  .hive-shadow,
+  .hive-icon,
+  .hive-label { transition: none; }
+  .hive-pop,
+  .hive-tilt { transform: none; }
+}
