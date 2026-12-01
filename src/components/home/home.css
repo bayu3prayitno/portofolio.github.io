@@ -302,12 +302,6 @@
   height: calc(var(--hex) * 0.24);
 }
 
-.hive-orb {
-  border-radius: 50%;
-  background: conic-gradient(from 210deg, #4ade80, #22d3ee, #3b5bff, #c084fc, #4ade80);
-  box-shadow: inset 0 0 6px rgb(255 255 255 / 0.45);
-}
-
 .hive-label {
   position: absolute;
   inset-inline: 0;

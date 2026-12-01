@@ -64,7 +64,7 @@ const buildTranslation = (lang) => {
       title: db.hero.title[lang] || db.hero.title.id,
       description: db.hero.description[lang] || db.hero.description.id,
       exploreBtn: lang === 'en' ? "Explore Projects" : "Lihat Proyek",
-      cvBtn: lang === 'en' ? "Download CV" : "Unduh CV",
+      cvBtn: lang === 'en' ? "View CV" : "Lihat CV",
       roles: db.hero.roles[lang] || db.hero.roles.id,
       cardRole: db.hero.cardRole[lang] || db.hero.cardRole.id,
       cardBackName: db.hero.cardBackName[lang] || db.hero.cardBackName.id,

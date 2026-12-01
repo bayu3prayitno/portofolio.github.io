@@ -70,7 +70,7 @@ export default function Home() {
 
       <div className="bento-column">
         <section aria-label={t.home.social} className="tile tile-social">
-          <SocialHive social={social} onContact={() => setContactOpen(true)} />
+          <SocialHive social={social} />
         </section>
 
         <section id="activities" aria-labelledby="training-heading" className="tile tile-work">

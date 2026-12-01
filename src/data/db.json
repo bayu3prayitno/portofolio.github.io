@@ -12,7 +12,7 @@
     "motto": "Belajar tanpa henti, berkembang tanpa batas.",
     "image": "/assets/profile/foto.webp",
     "profileCardImage": "/assets/profile/id-card-bayu.webp",
-    "resume": "/CV_ATS.pdf"
+    "resume": "/assets/doc/CV.pdf"
   },
   "socials": {
     "github": "https://github.com/bayu3prayitno",
@@ -230,7 +230,7 @@
         "en": "Practical training in back-end and full-stack web application development using Python and the Django framework."
       },
       "certificateNumber": "UC-6784dd13-a7ff-4089-8ab2-2bb35cf362d5",
-      "image": "/assets/kegiatan/udemy.webp",
+      "image": "/assets/kegiatan/udemy.png",
       "certificate": "/assets/doc/Dev-Python-Django.pdf",
       "category": null,
       "completedOn": "2025-07-11"
