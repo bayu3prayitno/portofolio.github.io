@@ -8,7 +8,7 @@ export default function Projects() {
   if (!items.length) return null;
 
   return (
-    <div className="px-[10px] pb-[10px]">
+    <div className="bento-projects">
       <section id="projects" aria-labelledby="projects-heading" className="tile tile-projects scroll-mt-[10px] px-4 py-5 sm:px-7 sm:py-7">
         <h2 id="projects-heading" className="display-title text-center text-3xl sm:text-4xl">
           {titlePrefix} {titleHighlight}

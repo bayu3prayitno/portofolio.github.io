@@ -87,9 +87,9 @@ export default function Home() {
   );
 
   return (
-    <>
+    <div className="bento-page">
       {bento}
       <Projects />
-    </>
+    </div>
   );
 }
