@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Halaman tidak ditemukan</title>
+    <script>
+      const base = '%BASE_URL%';
+      const { origin, pathname, search, hash } = window.location;
+
+      if (pathname.startsWith(base) && pathname !== base && pathname !== `${base}404.html`) {
+        // Recover project links that were already caught in the old redirect loop.
+        const legacyProject = pathname === `${base}projects/`
+          ? /^\?\/(?:&\/(?:~and~\/)*)?([\w%-]+)\/?$/.exec(search)
+          : null;
+        const path = legacyProject ? `${pathname}${legacyProject[1]}` : pathname + search;
+        const home = new URL(base, origin);
+        home.searchParams.set('__pages_route', path + hash);
+        window.location.replace(home.href);
+      }
+    </script>
+  </head>
+  <body>
+    <p>Halaman tidak ditemukan. <a href="%BASE_URL%">Kembali ke beranda</a>.</p>
+  </body>
+</html>

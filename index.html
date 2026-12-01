@@ -9,6 +9,24 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      {
+        const base = '%BASE_URL%';
+        const { origin, pathname, search } = window.location;
+        const route = new URLSearchParams(search).get('__pages_route');
+
+        if (pathname === base && route?.startsWith(base)) {
+          try {
+            const target = new URL(route, origin);
+            if (target.origin === origin && target.pathname.startsWith(base)) {
+              window.history.replaceState(null, '', target.href);
+            }
+          } catch {
+            // Keep the home page available if a redirect URL is malformed.
+          }
+        }
+      }
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
