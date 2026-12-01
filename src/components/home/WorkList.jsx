@@ -22,7 +22,7 @@ const formatDate = (date, language) => date
 function Row({ image, title, meta }) {
   return (
     <>
-      <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[10px] bg-white/[0.07] text-neutral-400">
+      <span className={`grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[10px] ${image ? "bg-white" : "bg-white/[0.07] text-neutral-400"}`}>
         {image
           ? <img src={getAssetPath(image)} alt="" loading="lazy" className="h-full w-full object-cover" />
           : <FileText size={18} aria-hidden="true" />}
@@ -113,7 +113,7 @@ export default function WorkList() {
             </dl>
           )}
           {selected.image && (
-            <img src={getAssetPath(selected.image)} alt="" className="mt-3 max-h-56 w-full rounded-md border border-white/10 object-contain" />
+            <img src={getAssetPath(selected.image)} alt="" className="mt-3 max-h-56 w-full rounded-md border border-white/10 bg-white object-contain" />
           )}
           {selected.description && <p className="mt-3 text-neutral-300">{selected.description}</p>}
           {selected.certificate && (
