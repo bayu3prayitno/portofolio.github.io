@@ -37,7 +37,7 @@ export default function ProjectDetail() {
     <div className="min-h-screen bg-gradient-to-br from-[#0e211a] via-[#0b1714] to-[#080d0b]">
       <div className="relative isolate mx-auto max-w-[1440px] px-4 py-4 sm:px-8 sm:py-7">
         <nav className="relative z-10 flex items-center justify-between gap-3 px-5 py-4 sm:px-9 lg:px-12">
-          <a href={`${import.meta.env.BASE_URL}#projects`} className="heading-text inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-medium text-gray-200 transition hover:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
+          <a href={import.meta.env.BASE_URL} className="heading-text inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-medium text-gray-200 transition hover:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
             <ArrowLeft size={18} className="shrink-0 text-emerald-400" aria-hidden="true" />
             {labels.back}
           </a>

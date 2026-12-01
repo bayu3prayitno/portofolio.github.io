@@ -73,7 +73,7 @@ export default function Home() {
           <SocialHive social={social} onContact={() => setContactOpen(true)} />
         </section>
 
-        <section id="projects" className="tile tile-work">
+        <section id="activities" aria-labelledby="training-heading" className="tile tile-work">
           <WorkList />
         </section>
       </div>

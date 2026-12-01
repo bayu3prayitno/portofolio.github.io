@@ -139,23 +139,71 @@
   ],
   "activities": [
     {
-      "id": 1,
+      "id": 5,
       "title": {
-        "id": "TECHCOMFEST 2025",
-        "en": "TECHCOMFEST 2025"
+        "id": "MikroTik Certified Network Associate (MTCNA)",
+        "en": "MikroTik Certified Network Associate (MTCNA)"
       },
       "type": {
-        "id": "Volunteer",
-        "en": "Volunteer"
+        "id": "Sertifikasi",
+        "en": "Certification"
       },
-      "date": "2025",
+      "organizer": "MikroTik (Mikrotikls SIA)",
+      "date": "2026–2029",
       "description": {
-        "id": "Menjadi panitia dalam acara tahunan TECHCOMFEST 2025 sebagai Sie Publikasi, Dokumentasi, dan Dekorasi.",
-        "en": "Served as organizing committee for TECHCOMFEST 2025 in the Publication, Documentation, and Event Decoration division."
+        "id": "Sertifikasi kompetensi jaringan tingkat dasar yang memvalidasi kemampuan konfigurasi, manajemen, dan pemecahan masalah router MikroTik RouterOS.",
+        "en": "Foundational networking certification covering configuration, management, and troubleshooting of MikroTik RouterOS routers."
       },
-      "image": "/assets/kegiatan/TECHCOMFEST2025.webp",
-      "certificate": "/assets/doc/TECHCOMFEST2025.pdf",
-      "category": null
+      "certificateNumber": "2602NA7995",
+      "certificateDate": "2026-02-25",
+      "expiresOn": "2029-02-25",
+      "validityDuration": {
+        "id": "3 tahun",
+        "en": "3 years"
+      }
+    },
+    {
+      "id": 6,
+      "title": {
+        "id": "SOLUSI247 Certified Big Data Analyst Associate",
+        "en": "SOLUSI247 Certified Big Data Analyst Associate"
+      },
+      "type": {
+        "id": "Sertifikasi",
+        "en": "Certification"
+      },
+      "organizer": "Solusi 247 (DATALEARNS247)",
+      "description": {
+        "id": "Sertifikasi tingkat asosiasi yang memvalidasi pemahaman konsep dan keterampilan dasar pengolahan serta analisis big data dan kecerdasan buatan (AI).",
+        "en": "Associate-level certification covering foundational concepts and skills in big data processing, data analysis, and artificial intelligence (AI)."
+      },
+      "certificateNumber": "SCA511-2306-2508012136",
+      "expiresOn": "2029-08-18"
+    },
+    {
+      "id": 7,
+      "title": {
+        "id": "Intro to Software Engineering",
+        "en": "Intro to Software Engineering"
+      },
+      "type": {
+        "id": "Pelatihan",
+        "en": "Training"
+      },
+      "organizer": "RevoU (PT Revolusi Cita Edukasi)",
+      "date": "2025",
+      "period": {
+        "id": "Program 1 minggu, 14–18 Juli 2025",
+        "en": "One-week program, 14–18 July 2025"
+      },
+      "description": {
+        "id": "Kursus intensif pengenalan rekayasa perangkat lunak yang mencakup dasar pengembangan web dan alur kerja software engineering.",
+        "en": "Intensive introductory software engineering course covering web development fundamentals and software engineering workflows."
+      },
+      "certificateNumber": "CCSE140725-01-1-00262",
+      "image": "/assets/kegiatan/revou.png",
+      "certificate": "/assets/doc/SECC_treeprayitno12@gmail.com_CCSE140725-01-1-00262.pdf",
+      "completedOn": "2025-07-18"
     },
     {
       "id": 2,
@@ -167,33 +215,65 @@
         "id": "Pelatihan",
         "en": "Training"
       },
+      "organizer": "Udemy",
       "date": "2025",
-      "description": {
-        "id": "Mengikuti pelatihan online intensif Web Development Bootcamp | Python Django Web Course oleh Udemy.",
-        "en": "Completed intensive technical training on Python Django Full-Stack Web Development hosted by Udemy."
+      "period": {
+        "id": "Durasi 6 jam",
+        "en": "6-hour course"
       },
+      "description": {
+        "id": "Pelatihan praktis pengembangan aplikasi web sisi server dan full-stack menggunakan Python dan framework Django.",
+        "en": "Practical training in back-end and full-stack web application development using Python and the Django framework."
+      },
+      "certificateNumber": "UC-6784dd13-a7ff-4089-8ab2-2bb35cf362d5",
       "image": "/assets/kegiatan/udemy.webp",
       "certificate": "/assets/doc/Dev-Python-Django.pdf",
-      "category": null
+      "category": null,
+      "completedOn": "2025-07-11"
     },
     {
-      "id": 3,
+      "id": 8,
       "title": {
-        "id": "Pimpinan Ranting IPNU Tragung",
-        "en": "IPNU Tragung Student Organization"
+        "id": "Database Programming with SQL",
+        "en": "Database Programming with SQL"
       },
       "type": {
-        "id": "Organisasi",
-        "en": "Organization"
+        "id": "Pelatihan",
+        "en": "Training"
       },
-      "date": "2020 - 2022",
+      "organizer": "Oracle Academy",
+      "date": "2023",
+      "period": {
+        "id": "Tanggal mulai tidak tercantum",
+        "en": "Start date not listed"
+      },
       "description": {
-        "id": "Aktif dalam organisasi pelajar IPNU di tingkat ranting sebagai Sekretaris, mengelola tata kelola administrasi.",
-        "en": "Actively served as General Secretary in the IPNU student organization at the branch level, managing administrative workflows."
+        "id": "Pelatihan pemrograman basis data relasional menggunakan SQL (Structured Query Language) untuk mengelola, memanipulasi, dan mengambil data.",
+        "en": "Training in relational database programming with SQL (Structured Query Language) to manage, manipulate, and retrieve data."
       },
-      "image": "/assets/kegiatan/ipnu.webp",
-      "certificate": null,
-      "category": null
+      "completedOn": "2023-07-19"
+    },
+    {
+      "id": 9,
+      "title": {
+        "id": "Database Design",
+        "en": "Database Design"
+      },
+      "type": {
+        "id": "Pelatihan",
+        "en": "Training"
+      },
+      "organizer": "Oracle Academy",
+      "date": "2023",
+      "period": {
+        "id": "Tanggal mulai tidak tercantum",
+        "en": "Start date not listed"
+      },
+      "description": {
+        "id": "Pelatihan perancangan basis data relasional yang mencakup pemodelan data dengan Entity-Relationship Diagram (ERD) dan normalisasi tabel.",
+        "en": "Training in relational database design covering data modeling with entity-relationship diagrams (ERDs) and table normalization."
+      },
+      "completedOn": "2023-05-18"
     },
     {
       "id": 4,
@@ -224,8 +304,16 @@
         "flipHint": "Click the card to flip it",
         "passConnect": "Scan to connect",
         "passQrAlt": "QR code to open Bayu's GitHub profile",
-        "latestProjects": "Latest projects",
-        "activities": "Activities & certificates",
+        "trainingAndCertifications": "Training & certifications",
+        "emptyTrainingAndCertifications": "No training or certifications to show.",
+        "organizer": "Organizer",
+        "period": "Dates",
+        "certificateDate": "Certificate date",
+        "certificateDateNotListed": "Issue date not listed",
+        "completionDate": "Completion date",
+        "validity": "Validity",
+        "validThrough": "Through",
+        "certificateNumber": "Certificate number",
         "gpa": "GPA",
         "close": "Close",
         "social": "Social links",
@@ -315,8 +403,16 @@
         "flipHint": "Klik kartu untuk membalik",
         "passConnect": "Pindai untuk terhubung",
         "passQrAlt": "Kode QR untuk membuka profil GitHub Bayu",
-        "latestProjects": "Proyek terbaru",
-        "activities": "Kegiatan & sertifikat",
+        "trainingAndCertifications": "Pelatihan & sertifikasi",
+        "emptyTrainingAndCertifications": "Belum ada pelatihan atau sertifikasi.",
+        "organizer": "Penyelenggara",
+        "period": "Waktu",
+        "certificateDate": "Tanggal sertifikat",
+        "certificateDateNotListed": "Tanggal terbit tidak tercantum",
+        "completionDate": "Tanggal selesai",
+        "validity": "Masa berlaku",
+        "validThrough": "Hingga",
+        "certificateNumber": "Nomor sertifikat",
         "gpa": "IPK",
         "close": "Tutup",
         "social": "Media sosial",

@@ -115,8 +115,7 @@
 }
 
 /* ---------- Controls ---------- */
-.pill,
-.icon-button {
+.pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -124,9 +123,6 @@
   min-height: 44px;
   border-radius: 999px;
   transition: background-color 0.2s, color 0.2s;
-}
-
-.pill {
   font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: var(--tracking-heading);
@@ -138,15 +134,10 @@
 .pill-light { background: #fff; color: #0a0b0b; }
 .pill-light:hover { background: #bbf7d0; }
 
-.pill-dark,
-.icon-button { background: rgb(255 255 255 / 0.07); color: #fff; }
-.pill-dark:hover,
-.icon-button:hover { background: rgb(255 255 255 / 0.14); }
-
-.icon-button { flex: none; width: 44px; }
+.pill-dark { background: rgb(255 255 255 / 0.07); color: #fff; }
+.pill-dark:hover { background: rgb(255 255 255 / 0.14); }
 
 .pill:focus-visible,
-.icon-button:focus-visible,
 .pass-body:focus-visible {
   outline: 2px solid #34d399;
   outline-offset: 3px;
@@ -733,8 +724,6 @@
   width: min(560px, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
   overflow-y: auto;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: 22px;
   background: #0f1110;
   color: #fff;
   opacity: 0;
@@ -755,7 +744,7 @@
 }
 
 .dialog::backdrop {
-  background: rgb(0 0 0 / 0.72);
+  background: rgb(0 0 0 / 0.66);
   backdrop-filter: blur(6px);
 }
 

@@ -82,8 +82,8 @@ const buildTranslation = (lang) => {
     projects: {
       ...ui.projects,
       detail: lang === 'id'
-        ? { back: 'Kembali ke daftar proyek', missing: 'Proyek tidak tersedia', preview: 'Pratinjau proyek', previous: 'Gambar sebelumnya', next: 'Gambar berikutnya', pause: 'Jeda carousel', play: 'Putar carousel', technologies: 'Teknologi', features: 'Fitur Utama', previewUnavailable: 'Pratinjau gambar tidak tersedia' }
-        : { back: 'Back to projects', missing: 'Project unavailable', preview: 'Project previews', previous: 'Previous image', next: 'Next image', pause: 'Pause carousel', play: 'Play carousel', technologies: 'Technologies', features: 'Key Features', previewUnavailable: 'Image preview unavailable' },
+        ? { back: 'Kembali ke beranda', missing: 'Proyek tidak tersedia', preview: 'Pratinjau proyek', previous: 'Gambar sebelumnya', next: 'Gambar berikutnya', pause: 'Jeda carousel', play: 'Putar carousel', technologies: 'Teknologi', features: 'Fitur Utama', previewUnavailable: 'Pratinjau gambar tidak tersedia' }
+        : { back: 'Back to home', missing: 'Project unavailable', preview: 'Project previews', previous: 'Previous image', next: 'Next image', pause: 'Pause carousel', play: 'Play carousel', technologies: 'Technologies', features: 'Key Features', previewUnavailable: 'Image preview unavailable' },
       items: projects.map(p => ({
         ...p,
         title: typeof p.title === 'object' ? p.title[lang] || p.title.id : p.title,
@@ -99,6 +99,8 @@ const buildTranslation = (lang) => {
         id: a.id,
         title: typeof a.title === 'object' ? a.title[lang] || a.title.id : a.title,
         type: typeof a.type === 'object' ? a.type[lang] || a.type.id : a.type,
+        period: a.period?.[lang] || a.period?.id,
+        validityDuration: a.validityDuration?.[lang] || a.validityDuration?.id,
         description: typeof a.description === 'object' ? a.description[lang] || a.description.id : a.description,
       })),
     },
