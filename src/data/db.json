@@ -11,7 +11,7 @@
     },
     "motto": "Belajar tanpa henti, berkembang tanpa batas.",
     "image": "/assets/profile/foto.webp",
-    "profileCardImage": "/assets/profile/foto1.webp",
+    "profileCardImage": "/assets/profile/id-card-bayu.webp",
     "resume": "/CV_ATS.pdf"
   },
   "socials": {
@@ -222,6 +222,8 @@
         "intro": "I'm",
         "pass": "Digital Pass",
         "flipHint": "Click the card to flip it",
+        "passConnect": "Scan to connect",
+        "passQrAlt": "QR code to open Bayu's GitHub profile",
         "latestProjects": "Latest projects",
         "activities": "Activities & certificates",
         "gpa": "GPA",
@@ -311,6 +313,8 @@
         "intro": "Saya",
         "pass": "Digital Pass",
         "flipHint": "Klik kartu untuk membalik",
+        "passConnect": "Pindai untuk terhubung",
+        "passQrAlt": "Kode QR untuk membuka profil GitHub Bayu",
         "latestProjects": "Proyek terbaru",
         "activities": "Kegiatan & sertifikat",
         "gpa": "IPK",
