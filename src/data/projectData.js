@@ -11,8 +11,8 @@ export const projects = [
       en: "Web Application",
     },
     description: {
-      id: "Pengembangan ekosistem situs web branding resmi Politeknik Negeri Semarang yang mencakup polines.ac.id, portal jurusan, web-ppid, dan ptpu.polines.ac.id. Dibangun dengan Laravel, Blade, Tailwind CSS, dan MySQL untuk menyajikan informasi akademik dan layanan institusi secara modern, responsif, dan terintegrasi dengan kecerdasan buatan.",
-      en: "An ecosystem of official websites for Politeknik Negeri Semarang, covering polines.ac.id, department portals, web-ppid, and ptpu.polines.ac.id. Built with Laravel, Blade, Tailwind CSS, and MySQL to deliver academic information and institutional services through responsive websites with integrated AI features.",
+      id: "Pengembangan ekosistem situs web branding resmi Politeknik Negeri Semarang yang mencakup polines.ac.id, portal jurusan, microcredential, dan web-ppid. Dibangun dengan Laravel, Blade, Tailwind CSS, dan MySQL untuk menyajikan informasi akademik dan layanan institusi secara modern, responsif, dan terintegrasi dengan kecerdasan buatan.",
+      en: "An ecosystem of official websites for Politeknik Negeri Semarang, covering polines.ac.id, department portals, microcredential, and web-ppid. Built with Laravel, Blade, Tailwind CSS, and MySQL to deliver academic information and institutional services through responsive websites with integrated AI features.",
     },
     technologies: ["Laravel", "Blade", "Tailwind CSS", "MySQL"],
     image: "/assets/Projects/landing_page/thumbnel.webp",
@@ -26,6 +26,10 @@ export const projects = [
     features: {
       id: [
         {
+          title: "Menampilkan konten Instagram secara live",
+          description: "Integrasi API Instagram untuk menampilkan konten secara langsung di halaman web.",
+        },
+        {
           title: "Asisten Virtual Kampus",
           description: "Layanan tanya jawab interaktif berbasis Groq API dengan ikon maskot kampus yang dikustomisasi.",
         },
@@ -35,7 +39,7 @@ export const projects = [
         },
         {
           title: "Aksesibilitas dan Halaman Kustom",
-          description: "Mencakup halaman 404 bermaskot untuk Jurusan Teknik Elektro dan dukungan bahasa isyarat BISINDO melalui Hear Me API.",
+          description: "Mencakup halaman 404 untuk Semua website dan dukungan aksesibilitas pada website polines serta website ppid.",
         },
         {
           title: "Optimasi Routing, Performa, dan SEO",
@@ -43,6 +47,10 @@ export const projects = [
         },
       ],
       en: [
+        {
+          title: "Displaying Instagram Content Live",
+          description: "Integration of the Instagram API to display content live on the website.",
+        },
         {
           title: "Virtual Campus Assistant",
           description: "An interactive Q&A service powered by the Groq API, with a custom campus mascot icon.",
@@ -53,7 +61,7 @@ export const projects = [
         },
         {
           title: "Accessibility and Custom Pages",
-          description: "Includes a mascot-themed 404 page for the Electrical Engineering Department and Indonesian Sign Language (BISINDO) support through the Hear Me API.",
+          description: "including a 404 page for all websites and accessibility support on the Polines website as well as the PPID website.",
         },
         {
           title: "Routing, Performance, and SEO",
