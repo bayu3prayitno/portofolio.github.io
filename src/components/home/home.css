@@ -359,6 +359,55 @@
   inset: 0;
 }
 
+.pass-entrance {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pass-entrance {
+    transform: translateY(-100%);
+  }
+
+  .pass-entrance[data-in-view="true"] {
+    animation: pass-drop 1.5s both;
+  }
+}
+
+@keyframes pass-drop {
+  0% {
+    transform: translateY(-100%);
+    animation-timing-function: ease-in;
+  }
+  43% {
+    transform: translateY(0);
+    animation-timing-function: linear;
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  65% {
+    transform: translateY(-2.6%);
+    animation-timing-function: ease-in;
+  }
+  79% {
+    transform: translateY(0);
+    animation-timing-function: linear;
+  }
+  84% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  92% {
+    transform: translateY(-0.6%);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
 .pass-mount {
   position: absolute;
   top: var(--pass-top);
@@ -545,7 +594,7 @@
   line-height: 1.15;
 }
 
-.pass-institution {
+.pass-subtitle {
   color: #a2d9d3;
   font-size: calc(var(--pass-width) * 0.034);
   line-height: 1.35;

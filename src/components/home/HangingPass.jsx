@@ -1,6 +1,6 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState } from "react";
-import { animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { Fingerprint } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { personalData, socialLinks } from "../../data/portfolioData";
@@ -15,6 +15,8 @@ const githubHandle = new URL(socialLinks.github).pathname.split("/").filter(Bool
 export default function HangingPass({ gpa }) {
   const { t } = useLanguage();
   const reducedMotion = useReducedMotion();
+  const sceneRef = useRef(null);
+  const inView = useInView(sceneRef, { once: true, amount: 0.2 });
   const [flipped, setFlipped] = useState(false);
 
   const idleSway = useMotionValue(reducedMotion ? 0 : INITIAL_SWAY);
@@ -34,11 +36,13 @@ export default function HangingPass({ gpa }) {
       idleSway.set(0);
       return;
     }
+    if (!inView) return;
 
     let active = true;
     let idleAnimation;
-    const settleAnimation = animate(idleSway, [INITIAL_SWAY, 3.2, -2, 1.4, -1.1, 1.2], {
-      duration: 3.6,
+    const settleAnimation = animate(idleSway, [INITIAL_SWAY, -1.8, 4, -2.25, 1.65, -1.1, 1.2], {
+      duration: 3.2,
+      times: [0, 0.21, 0.33, 0.48, 0.63, 0.8, 1],
       ease: "easeInOut",
     });
     settleAnimation.then(() => {
@@ -52,7 +56,7 @@ export default function HangingPass({ gpa }) {
       settleAnimation.stop();
       idleAnimation?.stop();
     };
-  }, [idleSway, reducedMotion]);
+  }, [idleSway, inView, reducedMotion]);
 
   const followPointer = (event) => {
     if (event.pointerType !== "mouse" || reducedMotion) return;
@@ -76,6 +80,7 @@ export default function HangingPass({ gpa }) {
     else turn.set(angle);
   };
 
+  const portfolioSubtitle = `Personal Portfolio • ${new Date().getFullYear()}`;
   const details = [
     [t.hero.cardBackGraduation, t.hero.cardBackGraduationValue],
     [t.home.gpa, `${gpa} / 4.00`],
@@ -83,72 +88,71 @@ export default function HangingPass({ gpa }) {
   ];
 
   return (
-    <div className="pass-scene" onPointerMove={followPointer} onPointerLeave={rest}>
-      <motion.div className="pass-mount" style={{ rotate: reducedMotion ? 0 : swing }}>
-        <motion.button
-          type="button"
-          className="pass-body"
-          style={{ rotateX, rotateY }}
-          onClick={toggle}
-          aria-pressed={flipped}
-          aria-label={`${t.home.pass}. ${t.home.flipHint}`}
-        >
-          {EDGE_LAYERS.map((z) => (
-            <span key={z} className="pass-edge" style={{ transform: `translateZ(${z}px)` }} />
-          ))}
+    <div ref={sceneRef} className="pass-scene" onPointerMove={followPointer} onPointerLeave={rest}>
+      <div className="pass-entrance" data-in-view={inView}>
+        <motion.div className="pass-mount" style={{ rotate: reducedMotion ? 0 : swing }}>
+          <motion.button
+            type="button"
+            className="pass-body"
+            style={{ rotateX, rotateY }}
+            onClick={toggle}
+            aria-pressed={flipped}
+            aria-label={`${t.home.pass}. ${t.home.flipHint}`}
+          >
+            {EDGE_LAYERS.map((z) => (
+              <span key={z} className="pass-edge" style={{ transform: `translateZ(${z}px)` }} />
+            ))}
 
-          <span className="pass-face" aria-hidden={flipped} style={{ transform: "translateZ(6px)" }}>
-            <span className="pass-card pass-front">
-              <img src={getAssetPath(personalData.profileCardImage || personalData.image)} alt={personalData.name} draggable={false} className="pass-photo" />
-              <span className="pass-heading">
-                <Fingerprint className="pass-mark" aria-hidden="true" />
-                <span className="pass-heading-title heading-text">{t.home.pass}</span>
-                <span className="pass-institution metadata-text">{t.hero.cardBackInstitutionValue}</span>
+            <span className="pass-face" aria-hidden={flipped} style={{ transform: "translateZ(6px)" }}>
+              <span className="pass-card pass-front">
+                <img src={getAssetPath(personalData.profileCardImage || personalData.image)} alt={personalData.name} draggable={false} className="pass-photo" />
+                <span className="pass-heading">
+                  <Fingerprint className="pass-mark" aria-hidden="true" />
+                  <span className="pass-heading-title heading-text">{t.home.pass}</span>
+                  <span className="pass-subtitle metadata-text">{portfolioSubtitle}</span>
+                </span>
+                <span className="pass-caption">
+                  <span className="pass-name display-title">{shortName}</span>
+                  <span className="pass-role heading-text">{t.hero.title}</span>
+                  <span className="pass-degree metadata-text">{t.hero.cardRole}</span>
+                </span>
               </span>
-              <span className="pass-caption">
-                <span className="pass-name display-title">{shortName}</span>
-                <span className="pass-role heading-text">{t.hero.title}</span>
-                <span className="pass-degree metadata-text">{t.hero.cardRole}</span>
-              </span>
+              <span className="pass-eyelet" />
+              <motion.span className="pass-sheen" style={{ backgroundPosition }} />
             </span>
-            <span className="pass-eyelet" />
-            <motion.span className="pass-sheen" style={{ backgroundPosition }} />
-          </span>
 
-          <span className="pass-face" aria-hidden={!flipped} style={{ transform: "rotateY(180deg) translateZ(6px)" }}>
-            <span className="pass-card pass-back">
-              <span className="pass-back-heading">
-                <span className="pass-back-name display-title">{personalData.name}</span>
-                <span className="pass-institution metadata-text">{t.hero.cardBackInstitutionValue}</span>
+            <span className="pass-face" aria-hidden={!flipped} style={{ transform: "rotateY(180deg) translateZ(6px)" }}>
+              <span className="pass-card pass-back">
+                <span className="pass-back-heading">
+                  <span className="pass-back-name display-title">{personalData.name}</span>
+                  <span className="pass-subtitle metadata-text">{portfolioSubtitle}</span>
+                </span>
+                <span className="pass-connect">
+                  <img className="pass-qr" src={getAssetPath("/assets/profile/github-qr.png")} width={296} height={296} alt={t.home.passQrAlt} draggable={false} />
+                  <span className="pass-connect-title heading-text">{t.home.passConnect}</span>
+                  <span className="pass-handle metadata-text">@{githubHandle}</span>
+                </span>
+                <span className="pass-back-details">
+                  {details.map(([label, value]) => (
+                    <span key={label}>
+                      <span className="pass-back-label metadata-text">{label}</span>
+                      <span className="pass-back-value metadata-text">{value}</span>
+                    </span>
+                  ))}
+                </span>
               </span>
-              <span className="pass-connect">
-                <img className="pass-qr" src={getAssetPath("/assets/profile/github-qr.png")} width={296} height={296} alt={t.home.passQrAlt} draggable={false} />
-                <span className="pass-connect-title heading-text">{t.home.passConnect}</span>
-                <span className="pass-handle metadata-text">@{githubHandle}</span>
-              </span>
-              <span className="pass-back-details">
-                {details.map(([label, value]) => (
-                  <span key={label}>
-                    <span className="pass-back-label metadata-text">{label}</span>
-                    <span className="pass-back-value metadata-text">{value}</span>
-                  </span>
-                ))}
-              </span>
+              <span className="pass-eyelet" />
             </span>
-            <span className="pass-eyelet" />
+          </motion.button>
+          <span className="pass-lanyard" aria-hidden="true">
+            <span className="pass-lanyard-strap" />
+            <span className="pass-lanyard-ring" />
+            <span className="pass-lanyard-clip" />
           </span>
-        </motion.button>
-        <span className="pass-lanyard" aria-hidden="true">
-          <span className="pass-lanyard-strap" />
-          <span className="pass-lanyard-ring" />
-          <span className="pass-lanyard-clip" />
-        </span>
-      </motion.div>
-
-      <div className="pass-label">
-        <h2 className="heading-text text-sm text-white">{t.home.pass}</h2>
-        <p className="mt-0.5 text-xs leading-relaxed text-neutral-300/80">{t.home.flipHint}</p>
+        </motion.div>
       </div>
+
+      <p className="pass-label text-xs leading-relaxed text-neutral-300/80">{t.home.flipHint}</p>
     </div>
   );
 }
