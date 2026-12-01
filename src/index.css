@@ -20,6 +20,18 @@
     font-family: var(--font-sans);
     @apply font-normal;
   }
+
+  img,
+  canvas {
+    -webkit-touch-callout: none;
+  }
+
+  @media (pointer: coarse) {
+    img,
+    canvas {
+      pointer-events: none;
+    }
+  }
 }
 
 @layer components {
