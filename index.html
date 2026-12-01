@@ -6,11 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
         Portfolio</title>
-    <script type="module" crossorigin src="/assets/index-33470f7c.js"></script>
+    <script type="module" crossorigin src="/assets/index-063ddf44.js"></script>
     <link rel="stylesheet" href="/assets/index-68bb8153.css">
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      {
+        const base = '/';
+        const { origin, pathname, search } = window.location;
+        const route = new URLSearchParams(search).get('__pages_route');
+
+        if (pathname === base && route?.startsWith(base)) {
+          try {
+            const target = new URL(route, origin);
+            if (target.origin === origin && target.pathname.startsWith(base)) {
+              window.history.replaceState(null, '', target.href);
+            }
+          } catch {
+            // Keep the home page available if a redirect URL is malformed.
+          }
+        }
+      }
+    </script>
     
   </body>
 </html>
