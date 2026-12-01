@@ -1,0 +1,132 @@
+.tile-projects {
+  background-image: radial-gradient(70% 78% at 50% 42%, rgb(42 56 122 / 0.7), rgb(20 28 66 / 0.36) 52%, transparent 100%);
+}
+
+/* The stage bleeds to the tile edges so the stacked pages can run off narrow screens. */
+.book-stage {
+  container-type: inline-size;
+  margin-inline: -1rem;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.book-stage:active { cursor: grabbing; }
+
+/* --page is the width of one page: half of the open spread. */
+.book-scene {
+  --page: 37cqw;
+  --fan: 0.55;
+  --page-height: calc(var(--page) * 1.25);
+  position: relative;
+  height: calc(var(--page-height) * 1.42);
+  perspective: calc(var(--page) * 3.4);
+}
+
+.book-pages {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.book-sheet {
+  position: absolute;
+  top: calc(var(--page-height) / -2);
+  left: 0;
+  width: var(--page);
+  height: var(--page-height);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.book-face {
+  --corner: calc(var(--page) * 0.045);
+  position: absolute;
+  inset: 0 0 0 -1px;
+  overflow: hidden;
+  background: #15211d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/*
+ * The front is the right half of a spread, the back is the left half of the next one.
+ * Both run 1px past the spine, so no seam shows through the middle of the thumbnail.
+ */
+.book-face-front { border-radius: 0 var(--corner) var(--corner) 0; }
+.book-face-back { border-radius: var(--corner) 0 0 var(--corner); transform: rotateY(180deg); }
+
+.book-face img {
+  position: absolute;
+  top: 0;
+  width: calc(var(--page) * 2);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.book-face-front img { left: calc(1px - var(--page)); }
+.book-face-back img { left: 0; }
+
+/* Thin paper edge on the outer sides only: nothing is drawn along the spine. */
+.book-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: inherit;
+}
+
+.book-face-front::after { border-left: 0; }
+.book-face-back::after { border-right: 0; }
+
+.book-shade {
+  position: absolute;
+  inset: 0;
+  background: #04060f;
+}
+
+.book-floor {
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  width: calc(var(--page) * 3);
+  height: calc(var(--page) * 0.22);
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent);
+}
+
+.book-hit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--page) * 2);
+  height: var(--page-height);
+  transform: translate(-50%, -50%);
+  border-radius: calc(var(--page) * 0.045);
+  outline: none;
+}
+
+.book-hit:focus-visible { outline: 2px solid #34d399; outline-offset: 14px; }
+
+.book-edge {
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  width: calc(50cqw - var(--page));
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .book-stage { margin-inline: -1.75rem; }
+  .book-scene { --page: 31cqw; --fan: 0.75; }
+}
+
+@media (min-width: 1024px) {
+  .book-scene { --page: min(25cqw, 44vh, 380px); --fan: 1; }
+}

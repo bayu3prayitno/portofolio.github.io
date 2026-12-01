@@ -370,6 +370,8 @@
         "subtitle": "A showcase of engineering and software projects I have built.",
         "sourceCode": "Source Code",
         "livePreview": "Live Preview",
+        "previousProject": "Previous project",
+        "nextProject": "Next project",
         "techUsed": "Technologies Used:"
       },
       "activities": {
@@ -469,6 +471,8 @@
         "subtitle": "Beberapa project rekayasa perangkat lunak & hardware yang pernah saya kerjakan.",
         "sourceCode": "Kode Sumber",
         "livePreview": "Demo Langsung",
+        "previousProject": "Proyek sebelumnya",
+        "nextProject": "Proyek berikutnya",
         "techUsed": "Teknologi Digunakan:"
       },
       "activities": {

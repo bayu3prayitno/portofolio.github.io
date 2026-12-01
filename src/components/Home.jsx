@@ -2,6 +2,7 @@ import { useState } from "react";
 import { education, personalData, socialLinks } from "../data/portfolioData";
 import { useLanguage } from "../contexts/LanguageContext";
 import { usePortfolioApi } from "../utils/usePortfolioApi";
+import Projects from "./Projects";
 import ContactDialog from "./home/ContactDialog";
 import HangingPass from "./home/HangingPass";
 import LocationTile from "./home/LocationTile";
@@ -19,7 +20,7 @@ export default function Home() {
   const social = { ...socialLinks, ...profile?.social_links };
   const [lead, ...rest] = t.hero.description.split(/\.\s+/);
 
-  return (
+  const bento = (
     <div className="bento">
       <div className="bento-column">
         <section id="home" className="tile tile-intro">
@@ -58,6 +59,9 @@ export default function Home() {
 
         <section id="contact" className="tile tile-actions">
           <button type="button" onClick={() => setContactOpen(true)} className="pill pill-light flex-1">{t.about.contactMe}</button>
+          {t.projects.items.length > 0 && (
+            <a href="#projects" className="pill pill-dark flex-1 max-md:order-1 max-md:basis-full">{t.nav.projects}</a>
+          )}
           {profile?.resume && (
             <a href={profile.resume} target="_blank" rel="noopener noreferrer" aria-label={t.hero.cvBtn} className="pill pill-dark">CV</a>
           )}
@@ -80,5 +84,12 @@ export default function Home() {
 
       {contactOpen && <ContactDialog social={social} onClose={() => setContactOpen(false)} />}
     </div>
+  );
+
+  return (
+    <>
+      {bento}
+      <Projects />
+    </>
   );
 }
