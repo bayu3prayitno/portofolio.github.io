@@ -7,6 +7,9 @@ export default defineConfig({
   base: '/',
   // base: '/portofolio.github.io/',
   build: {
+    rollupOptions: {
+      input: ['index.html', '404.html']
+    },
     outDir: 'dist',
     assetsDir: 'assets',
     sourcemap: false
