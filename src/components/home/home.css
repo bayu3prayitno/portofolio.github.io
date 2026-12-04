@@ -14,6 +14,7 @@
   display: contents;
 }
 
+.bento-tools,
 .bento-projects {
   order: 4;
   min-width: 0;
@@ -97,6 +98,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
+  .bento-tools,
   .bento-projects { padding: 0 10px 10px; }
 
   .tile-intro { grid-area: 1 / 1; }
@@ -164,6 +166,130 @@
 .pass-body:focus-visible {
   outline: 2px solid #34d399;
   outline-offset: 3px;
+}
+
+/* ---------- Tools keyboard ---------- */
+.tile-tools {
+  background-image: radial-gradient(60% 120% at 50% 100%, rgb(18 78 60 / 0.42), rgb(12 44 38 / 0.18) 55%, transparent 100%);
+}
+
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 7px 5px;
+  max-width: 900px;
+  margin: 20px auto 0;
+  padding: 10px 9px 12px;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  border-radius: 22px;
+  background: linear-gradient(180deg, #090b0c, #050607);
+  box-shadow:
+    inset 0 2px 10px rgb(0 0 0 / 0.9),
+    inset 0 -1px 0 rgb(255 255 255 / 0.07),
+    0 18px 34px -14px rgb(0 0 0 / 0.9);
+}
+
+.key {
+  --travel: 0;
+  position: relative;
+  height: 82px;
+  color: var(--key-color);
+}
+
+/* Backlight in the brand colour, leaking out around the cap. */
+.key::before {
+  content: "";
+  position: absolute;
+  inset: 8px -2px -3px;
+  border-radius: 16px;
+  background: var(--key-color);
+  filter: blur(8px);
+  opacity: calc(0.2 + 0.6 * var(--travel));
+  transition: opacity 0.25s;
+}
+
+.key-cap {
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #30363c, #15181b 62%, #0b0d0f);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(0 0 0 / 0.8), 0 calc(5px - 4px * var(--travel)) 7px rgb(0 0 0 / 0.65);
+  transform: translateY(calc(4px * var(--travel)));
+  transition: transform 0.14s ease-out, box-shadow 0.14s ease-out;
+}
+
+/* The dished top of the cap, closer to the back edge like a sculpted key. */
+.key-face {
+  position: absolute;
+  inset: 3px 6px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  background:
+    radial-gradient(90% 80% at 50% 100%, rgb(255 255 255 / 0.07), transparent),
+    linear-gradient(180deg, #1b1f23, #262b30);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35), inset 0 -1px 0 rgb(255 255 255 / 0.13);
+}
+
+.key-face svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 calc(3px + 7px * var(--travel)) currentColor);
+  transition: filter 0.25s;
+}
+
+.key-label {
+  max-width: 100%;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.86);
+}
+
+@media (hover: hover) {
+  .key:hover { --travel: 1; }
+}
+
+.key:active { --travel: 1; }
+
+/* A wave of key presses the first time the keyboard scrolls into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .keyboard[data-in-view="true"] .key-cap { animation: key-press 0.42s calc(var(--key-index) * 65ms + 150ms) ease-in-out; }
+  .keyboard[data-in-view="true"] .key::before { animation: key-glow 0.7s calc(var(--key-index) * 65ms + 150ms) ease-in-out; }
+}
+
+@keyframes key-press {
+  45% { transform: translateY(5px); }
+}
+
+@keyframes key-glow {
+  40% { opacity: 0.9; }
+}
+
+@media (max-width: 359px) {
+  .key-face { inset-inline: 3px; }
+  .key-label { font-size: 10px; letter-spacing: -0.01em; }
+}
+
+@media (min-width: 768px) {
+  .keyboard { grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 9px 6px; padding: 13px 13px 16px; }
+  .key { height: 88px; }
+  .key-label { font-size: 12px; }
+}
+
+@media (min-width: 1280px) {
+  .keyboard { grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 5px; max-width: 1560px; }
+  .key { height: 92px; }
+}
+
+@media (min-width: 1280px) and (max-width: 1400px) {
+  .key-face { inset-inline: 4px; }
+  .key-label { font-size: 11px; }
 }
 
 /* ---------- Location ---------- */

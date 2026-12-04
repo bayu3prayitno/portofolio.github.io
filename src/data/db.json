@@ -99,6 +99,10 @@
     { "name": "AI & Image Processing", "icon": "AI" },
     { "name": "Antigravity", "icon": "Antigravity" }
   ],
+  "featuredTools": [
+    "Laravel", "React", "JavaScript", "Tailwind", "Flutter", "MySQL", "Python", "Node.js",
+    "IoT & Hardware", "Google Gemini", "Git", "AI & Image Processing", "Postman", "Figma"
+  ],
   "education": [
     {
       "id": "polines",

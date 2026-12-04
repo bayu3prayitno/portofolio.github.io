@@ -77,7 +77,11 @@ const buildTranslation = (lang) => {
       ...ui.about,
       bio: typeof db.personal.bio === 'object' ? db.personal.bio[lang] || db.personal.bio.id : db.personal.bio,
     },
-    skills: ui.skills,
+    skills: {
+      ...ui.skills,
+      // Tools pilihan di beranda: urutan mengikuti featuredTools, ikon diambil dari techStack.
+      tools: (db.featuredTools || []).map(name => db.techStack.find(tool => tool.name === name)).filter(Boolean),
+    },
     education: ui.education,
     projects: {
       ...ui.projects,

@@ -7,6 +7,7 @@ import ContactDialog from "./home/ContactDialog";
 import HangingPass from "./home/HangingPass";
 import LocationTile from "./home/LocationTile";
 import SocialHive from "./home/SocialHive";
+import ToolsTile from "./home/ToolsTile";
 import WorkList from "./home/WorkList";
 import "./home/home.css";
 
@@ -89,6 +90,7 @@ export default function Home() {
   return (
     <div className="bento-page">
       {bento}
+      <ToolsTile />
       <Projects />
     </div>
   );
