@@ -1,0 +1,43 @@
+name: KickDraw data sync
+on:
+  schedule:
+    - cron: '23 20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: kickdraw-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow>=11,<14'
+      - name: Refresh validated rosters
+        working-directory: tools/kickdraw
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python sync.py
+          python build.py
+      - name: Save only the KickDraw changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/kickdraw/teams.json public/kickdraw/
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh KickDraw data"
+            git push origin HEAD:main
+          fi
+      # GITHUB_TOKEN pushes do not trigger the normal push workflow.
+      - name: Run the existing portfolio deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
