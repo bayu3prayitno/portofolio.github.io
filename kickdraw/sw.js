@@ -1,5 +1,5 @@
 const prefix='kickdraw:'+self.registration.scope
-const version=prefix+'dd4d49a9919e1399'
+const version=prefix+'7ba4d23a0439970f'
 const home=new URL('index.html',self.registration.scope).href
 self.addEventListener('install', e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
